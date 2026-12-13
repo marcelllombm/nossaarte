@@ -539,37 +539,28 @@ textarea:focus-visible {
 }
 
 .hero-proof>div:first-child {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  line-height: 1.3;
   padding-right: 25px;
   border-right: 1px solid var(--hero-border);
 }
 
 .hero-proof strong {
   font-family: var(--font-heading);
-  font-size: 30px;
+  font-size: 18px;
   font-weight: 750;
-  letter-spacing: -1.5px;
+  letter-spacing: -0.5px;
   white-space: nowrap;
 }
 
-.hero-proof strong>span {
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0;
-}
-
 .hero-proof>div:first-child>span {
-  font-size: 12px;
-  max-width: 65px;
-  line-height: 1.45;
+  font-size: 14px;
+  white-space: nowrap;
   color: var(--hero-muted);
 }
 
 .hero-proof>div:last-child {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 10px;
   font-size: 12px;
@@ -1902,21 +1893,19 @@ textarea:focus-visible {
   }
 
   .hero-proof>div:first-child {
-    gap: 7px;
     padding-right: 15px;
   }
 
   .hero-proof strong {
-    font-size: 25px;
+    font-size: 16px;
   }
 
-  .hero-proof>div:last-child,
   .hero-proof>div:first-child>span {
-    font-size: 10px;
+    font-size: 12px;
   }
 
-  .hero-proof strong>span {
-    font-size: 11px;
+  .hero-proof>div:last-child {
+    font-size: 10px;
   }
 
   .hero-visual {
@@ -2275,18 +2264,8 @@ textarea:focus-visible {
 
   .hero-proof>div:first-child {
     padding-right: 22px;
-    gap: 10px;
   }
 
-  .hero-proof strong {
-    font-size: 28px;
-  }
-
-  .hero-proof strong>span {
-    font-size: 12px;
-  }
-
-  .hero-proof>div:first-child>span,
   .hero-proof>div:last-child {
     font-size: 11px;
   }
