@@ -1,0 +1,14 @@
+{
+  "name": "www.nossaarte.com.br/site",
+  "title": "Nossa Arte",
+  "version": "1.0.0",
+  "description": "Ferramentas da página inicial para consultar serviços e contato e preparar um pedido de orçamento.",
+  "websiteUrl": "https://www.nossaarte.com.br/",
+  "transport": { "type": "webmcp" },
+  "capabilities": { "tools": { "listChanged": false } },
+  "tools": [
+    { "name": "listar_servicos", "description": "Lista os serviços da Nossa Arte com descrição e link." },
+    { "name": "obter_contato", "description": "Consulta os canais oficiais e o horário de atendimento." },
+    { "name": "iniciar_orcamento", "description": "Prepara um link de WhatsApp para revisão, sem enviar mensagens." }
+  ]
+}

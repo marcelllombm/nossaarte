@@ -1613,8 +1613,51 @@ textarea:focus-visible {
   color: var(--orange);
 }
 
-.footer-bottom>a {
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.footer-legal a {
+  color: #c2cbe3;
+  padding-block: 4px;
   white-space: nowrap;
+}
+
+.footer-legal a:hover,
+.legal-copy a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.legal-copy {
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: calc(var(--header-height) + clamp(3rem, 7vw, 6rem)) 22px clamp(4rem, 7vw, 6rem);
+}
+
+.legal-copy h1 {
+  font-size: clamp(2rem, 6vw, 3.75rem);
+  letter-spacing: -.05em;
+  line-height: 1.1;
+  margin-bottom: 1.75rem;
+}
+
+.legal-copy h2 {
+  margin: 2.25rem 0 .7rem;
+  font-size: 1.4rem;
+  letter-spacing: -.025em;
+}
+
+.legal-copy p:not(.eyebrow) {
+  margin-bottom: 1rem;
+  line-height: 1.8;
+}
+
+.legal-copy a {
+  color: var(--navy);
 }
 
 .floating-whatsapp {
@@ -2653,8 +2696,9 @@ textarea:focus-visible {
     font-size: 11px;
   }
 
-  .footer-bottom>a {
-    margin-left: auto;
+  .footer-legal {
+    font-size: 12px;
+    gap: 6px 16px;
   }
 
   .floating-whatsapp {

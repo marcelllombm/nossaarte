@@ -1,0 +1,15 @@
+# Publicar apenas o site e os documentos de descoberta.
+/*
+!/index.html
+!/404.html
+!/privacidade.html
+!/termos.html
+!/css/
+!/img/
+!/js/
+!/robots.txt
+!/sitemap.xml
+!/llms.txt
+!/index.md
+!/.well-known/
+**/.DS_Store

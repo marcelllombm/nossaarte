@@ -5,50 +5,7 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const config = window.NOSSA_ARTE;
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const whatsappURL = (text) => `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(text)}`;
-
-  // A single source of truth for business information; unconfirmed details stay hidden.
-  $$('[data-whatsapp]').forEach(link => { link.href = whatsappURL(config.greeting); });
-  $$('[data-phone-link]').forEach(link => {
-    link.textContent = config.phoneDisplay;
-    link.href = `tel:+${config.whatsapp}`;
-  });
-  $$('[data-hours]').forEach(element => { element.textContent = config.hours; });
-  if (config.address) $('[data-address]').textContent = config.address;
-  if (config.instagram && /^https:\/\/(www\.)?instagram\.com\//.test(config.instagram)) {
-    $('#instagram-link').href = config.instagram;
-    $('#instagram-link').hidden = false;
-  }
-  $('#year').textContent = new Date().getFullYear();
-
-  const header = $('#site-header');
   const menu = $('#main-nav');
-  const menuToggle = $('.menu-toggle');
-  const mobile = window.matchMedia('(max-width: 650px)');
-  function setMenu(open, restoreFocus = false) {
-    menu.classList.toggle('is-open', open);
-    menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
-    menu.inert = mobile.matches && !open;
-    if (restoreFocus) menuToggle.focus();
-  }
-  setMenu(false);
-  menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
-  mobile.addEventListener('change', () => setMenu(false));
-  $$('a', menu).forEach(link => link.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('click', event => { if (!header.contains(event.target)) setMenu(false); });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menu.classList.contains('is-open')) setMenu(false, true);
-    if (event.key === 'Tab' && mobile.matches && menu.classList.contains('is-open')) {
-      const links = $$('a', menu);
-      if (event.shiftKey && document.activeElement === links[0]) { event.preventDefault(); menuToggle.focus(); }
-      else if (!event.shiftKey && document.activeElement === menuToggle) { event.preventDefault(); links[0].focus(); }
-      else if (!event.shiftKey && document.activeElement === links.at(-1)) { event.preventDefault(); menuToggle.focus(); }
-    }
-  });
-  const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 12);
-  window.addEventListener('scroll', updateHeader, { passive: true });
-  updateHeader();
 
   if ('IntersectionObserver' in window) {
     const navObserver = new IntersectionObserver(entries => {
@@ -61,6 +18,12 @@
       });
     }, { rootMargin: '-15% 0px -60% 0px' });
     ['inicio', 'servicos', 'diferenciais', 'portfolio', 'contato'].forEach(id => navObserver.observe(document.getElementById(id)));
+
+    // Mantenha os links do rodapé acessíveis em telas estreitas.
+    const floating = $('.floating-whatsapp');
+    new IntersectionObserver(([entry]) => {
+      floating.hidden = entry.isIntersecting;
+    }).observe($('.site-footer'));
   }
 
   function selectService(value) {
@@ -175,7 +138,7 @@
       `Serviço: ${data.get('service')}`,
       data.get('message')?.trim() ? `\nMinha ideia: ${data.get('message').trim()}` : ''
     ].filter((line, index) => line || index === 1).join('\n');
-    $('#quote-whatsapp').href = whatsappURL(message);
+    $('#quote-whatsapp').href = config.whatsappURL(message);
     feedback.hidden = false;
     $('#quote-whatsapp').focus({ preventScroll: true });
     feedback.scrollIntoView({ behavior: motionPreference.matches ? 'instant' : 'smooth', block: 'nearest' });
@@ -227,8 +190,7 @@
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const intro = gsap.timeline({ defaults: { ease: 'power3.out', duration: .85 } });
-      intro.from('.hero-badge', { autoAlpha: 0, y: 12 })
-        .from('.hero h1 > span', { autoAlpha: 0, y: 28, stagger: .09 }, .12)
+      intro.from('.hero h1 > span', { autoAlpha: 0, y: 28, stagger: .09 }, .12)
         .from('.hero-description, .hero-actions, .hero-proof', { autoAlpha: 0, y: 16, stagger: .1 }, .4)
         .from('.hero-visual', { autoAlpha: 0, y: 20, duration: 1.1 }, .2);
       $$('.reveal').forEach(element => {
