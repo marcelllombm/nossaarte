@@ -5,7 +5,7 @@
 ## Empresa
 
 - [Página inicial](https://www.nossaarte.com.br/) — apresentação da empresa.
-- [Sobre a Nossa Arte](https://www.nossaarte.com.br/#sobre) — experiência e forma de trabalho.
+- [Sobre a Nossa Arte](https://www.nossaarte.com.br/sobre.html) — experiência e forma de trabalho em Arapiraca, AL.
 - [Serviços em Markdown](https://www.nossaarte.com.br/index.md) — resumo dos serviços e atendimento.
 - [Portfólio ilustrativo](https://www.nossaarte.com.br/#portfolio) — estudos conceituais, sem atribuição a clientes reais.
 
@@ -20,5 +20,11 @@
 
 ## Atendimento
 
+- [Contato e localização](https://www.nossaarte.com.br/contato.html) — Rua Costa Cavalcante, 1053, Cavaco, Arapiraca – AL, CEP 57306-420.
 - [Orçamento](https://www.nossaarte.com.br/#contato) — prepare a mensagem e revise antes de enviar pelo WhatsApp.
 - [WhatsApp da Nossa Arte](https://wa.me/5582999655907) — (82) 99965-5907, de segunda a sexta, das 9h às 18h.
+
+## Informações do site
+
+- [Política de privacidade](https://www.nossaarte.com.br/privacidade.html)
+- [Termos de uso](https://www.nossaarte.com.br/termos.html)

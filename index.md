@@ -1,6 +1,6 @@
 # Nossa Arte | Comunicação Visual e Impressão Digital
 
-A [Nossa Arte](https://www.nossaarte.com.br/) trabalha há mais de 20 anos com comunicação visual e impressão digital para empresas. A equipe acompanha o projeto técnico, a produção e a instalação.
+A [Nossa Arte](https://www.nossaarte.com.br/sobre.html) trabalha há mais de 20 anos com comunicação visual e impressão digital para empresas. A equipe acompanha o projeto técnico, a produção e a instalação.
 
 ## Serviços
 
@@ -19,3 +19,4 @@ Informe o serviço, as medidas, a quantidade e o prazo desejado, se souber. O [f
 
 - Telefone e [WhatsApp](https://wa.me/5582999655907) — (82) 99965-5907.
 - Atendimento de segunda a sexta, das 9h às 18h.
+- [Contato e localização](https://www.nossaarte.com.br/contato.html) — Rua Costa Cavalcante, 1053, Cavaco, Arapiraca – AL, CEP 57306-420.

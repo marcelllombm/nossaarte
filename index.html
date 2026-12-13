@@ -37,6 +37,14 @@
         "logo": "https://www.nossaarte.com.br/img/logo.png",
         "image": "https://www.nossaarte.com.br/img/nossa-arte-social.jpg",
         "telephone": "+5582999655907",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Rua Costa Cavalcante, 1053, Cavaco",
+          "addressLocality": "Arapiraca",
+          "addressRegion": "AL",
+          "postalCode": "57306-420",
+          "addressCountry": "BR"
+        },
         "contactPoint": {
           "@type": "ContactPoint",
           "contactType": "Atendimento e orçamentos",
@@ -63,49 +71,37 @@
             {
               "@type": "Offer",
               "itemOffered": {
-                "@type": "Service",
-                "name": "Fachadas e letreiros",
-                "url": "https://www.nossaarte.com.br/#fachadas-e-letreiros"
+                "@id": "https://www.nossaarte.com.br/#servico-fachadas-e-letreiros"
               }
             },
             {
               "@type": "Offer",
               "itemOffered": {
-                "@type": "Service",
-                "name": "Impressão digital",
-                "url": "https://www.nossaarte.com.br/#impressao-digital"
+                "@id": "https://www.nossaarte.com.br/#servico-impressao-digital"
               }
             },
             {
               "@type": "Offer",
               "itemOffered": {
-                "@type": "Service",
-                "name": "Adesivação e envelopamento",
-                "url": "https://www.nossaarte.com.br/#adesivacao-e-envelopamento"
+                "@id": "https://www.nossaarte.com.br/#servico-adesivacao-e-envelopamento"
               }
             },
             {
               "@type": "Offer",
               "itemOffered": {
-                "@type": "Service",
-                "name": "Sinalização",
-                "url": "https://www.nossaarte.com.br/#sinalizacao"
+                "@id": "https://www.nossaarte.com.br/#servico-sinalizacao"
               }
             },
             {
               "@type": "Offer",
               "itemOffered": {
-                "@type": "Service",
-                "name": "Displays e PDV",
-                "url": "https://www.nossaarte.com.br/#displays-e-pdv"
+                "@id": "https://www.nossaarte.com.br/#servico-displays-e-pdv"
               }
             },
             {
               "@type": "Offer",
               "itemOffered": {
-                "@type": "Service",
-                "name": "Projetos especiais",
-                "url": "https://www.nossaarte.com.br/#projetos-especiais"
+                "@id": "https://www.nossaarte.com.br/#servico-projetos-especiais"
               }
             }
           ]
@@ -118,6 +114,66 @@
         "url": "https://www.nossaarte.com.br/",
         "inLanguage": "pt-BR",
         "publisher": {
+          "@id": "https://www.nossaarte.com.br/#empresa"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.nossaarte.com.br/#servico-fachadas-e-letreiros",
+        "name": "Fachadas e letreiros",
+        "description": "A primeira impressão que fica. Fachadas em ACM, letras-caixa em aço, acrílico ou PVC e iluminação em LED.",
+        "url": "https://www.nossaarte.com.br/#fachadas-e-letreiros",
+        "provider": {
+          "@id": "https://www.nossaarte.com.br/#empresa"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.nossaarte.com.br/#servico-impressao-digital",
+        "name": "Impressão digital",
+        "description": "Ideias grandes merecem alta definição. Lonas, banners, faixas e painéis com cores vivas e acabamento preciso.",
+        "url": "https://www.nossaarte.com.br/#impressao-digital",
+        "provider": {
+          "@id": "https://www.nossaarte.com.br/#empresa"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.nossaarte.com.br/#servico-adesivacao-e-envelopamento",
+        "name": "Adesivação e envelopamento",
+        "description": "Superfícies que comunicam. Adesivos personalizados para vitrines, ambientes corporativos e envelopamento de frotas.",
+        "url": "https://www.nossaarte.com.br/#adesivacao-e-envelopamento",
+        "provider": {
+          "@id": "https://www.nossaarte.com.br/#empresa"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.nossaarte.com.br/#servico-sinalizacao",
+        "name": "Sinalização",
+        "description": "Direção com identidade. Placas, totens e sinalização interna e externa que orientam e valorizam a sua marca.",
+        "url": "https://www.nossaarte.com.br/#sinalizacao",
+        "provider": {
+          "@id": "https://www.nossaarte.com.br/#empresa"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.nossaarte.com.br/#servico-displays-e-pdv",
+        "name": "Displays e PDV",
+        "description": "Presença no momento da decisão. Expositores, wobblers e estruturas para pontos de venda, feiras e eventos.",
+        "url": "https://www.nossaarte.com.br/#displays-e-pdv",
+        "provider": {
+          "@id": "https://www.nossaarte.com.br/#empresa"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.nossaarte.com.br/#servico-projetos-especiais",
+        "name": "Projetos especiais",
+        "description": "Sua ideia não cabe em uma categoria? Criamos peças em acrílico, corte a laser e soluções exclusivas sob medida.",
+        "url": "https://www.nossaarte.com.br/#projetos-especiais",
+        "provider": {
           "@id": "https://www.nossaarte.com.br/#empresa"
         }
       }
@@ -728,8 +784,8 @@
                 <use href="#i-pin" />
               </svg>
               <span>
-                <small>Vamos até o seu projeto</small>
-                <span data-address>Consulte nossa região de atendimento.</span>
+                <small>Endereço da Nossa Arte</small>
+                <a data-address href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Costa+Cavalcante%2C+1053%2C+Cavaco%2C+Arapiraca%2C+AL%2C+57306-420" target="_blank" rel="noopener noreferrer">Rua Costa Cavalcante, 1053, Cavaco, Arapiraca – AL, CEP 57306-420</a>
               </span>
             </div>
           </div>
@@ -836,7 +892,7 @@
         </div>
         <div class="footer-links">
           <h3>Explore</h3>
-          <a href="#sobre">Sobre a Nossa Arte</a>
+          <a href="sobre.html">Sobre a Nossa Arte</a>
           <a href="#servicos">Serviços</a>
           <a href="#diferenciais">Diferenciais</a>
           <a href="#portfolio">Portfólio</a>
@@ -845,6 +901,7 @@
           <h3>Vamos conversar</h3>
           <a data-phone-link href="tel:+5582999655907">(82) 99965-5907</a>
           <span data-hours>Segunda a sexta, das 9h às 18h</span>
+          <a href="contato.html">Contato</a>
           <a href="#contato">Solicitar orçamento</a>
         </div>
         <div class="footer-message">

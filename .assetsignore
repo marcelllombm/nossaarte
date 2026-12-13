@@ -1,6 +1,8 @@
 # Publicar apenas o site e os documentos de descoberta.
 /*
 !/index.html
+!/sobre.html
+!/contato.html
 !/404.html
 !/privacidade.html
 !/termos.html
@@ -11,5 +13,7 @@
 !/sitemap.xml
 !/llms.txt
 !/index.md
+!/sobre.md
+!/contato.md
 !/.well-known/
 **/.DS_Store

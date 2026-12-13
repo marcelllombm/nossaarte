@@ -30,7 +30,7 @@
   register('listar_servicos', 'Lista os serviços da Nossa Arte com descrição e link.', noArgs,
     () => services);
 
-  register('obter_contato', 'Consulta os canais oficiais e o horário de atendimento.', noArgs,
+  register('obter_contato', 'Consulta endereço, telefone, WhatsApp e horário de atendimento.', noArgs,
     () => ({
       nome: 'Nossa Arte',
       telefone: config.phoneDisplay,
@@ -38,7 +38,7 @@
       horario: config.hours,
       endereco: config.address || undefined,
       instagram: config.instagram || undefined,
-      contato: new URL('#contato', base).href
+      contato: new URL('contato.html', base).href
     }));
 
   register('iniciar_orcamento', 'Prepara um link de WhatsApp para revisão, sem enviar mensagens.', {
