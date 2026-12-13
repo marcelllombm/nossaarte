@@ -1,4 +1,6 @@
 // Os demais arquivos estáticos são entregues diretamente pelo Cloudflare Workers.
+import { mcp } from './mcp.mjs';
+
 const links = '</llms.txt>; rel="llms-txt", </index.md>; rel="alternate"; type="text/markdown"';
 
 function prefersMarkdown(accept) {
@@ -27,6 +29,7 @@ function fromSiteRoot(attribute) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/mcp') return mcp(request);
     if (!['GET', 'HEAD'].includes(request.method)) {
       return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
     }
@@ -55,7 +58,11 @@ export default {
       response.headers.append('Vary', 'Accept');
       response.headers.append('Link', links);
     }
-    if (url.pathname === '/index.md') response.headers.set('Content-Type', 'text/markdown; charset=utf-8');
+    if (url.pathname.endsWith('.md')) response.headers.set('Content-Type', 'text/markdown; charset=utf-8');
+    if (url.pathname === '/.well-known/mcp/server-card.json') {
+      response.headers.set('Content-Type', 'application/json; charset=utf-8');
+      response.headers.set('Access-Control-Allow-Origin', '*');
+    }
     if (url.pathname === '/llms.txt') response.headers.set('Content-Type', 'text/plain; charset=utf-8');
     return response;
   }

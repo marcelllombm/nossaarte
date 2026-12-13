@@ -6,6 +6,6 @@
     "directory": ".",
     "binding": "ASSETS",
     "html_handling": "none",
-    "run_worker_first": ["/", "/index.html", "/index.md", "/llms.txt", "/404.html"]
+    "run_worker_first": ["/", "/index.html", "/*.md", "/llms.txt", "/404.html", "/mcp", "/.well-known/*"]
   }
 }

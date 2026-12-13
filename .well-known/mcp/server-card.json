@@ -1,14 +1,36 @@
 {
-  "name": "www.nossaarte.com.br/site",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "name": "nossaarte",
   "title": "Nossa Arte",
-  "version": "1.1.0",
-  "description": "Ferramentas WebMCP disponíveis no navegador na página inicial da Nossa Arte.",
+  "description": "Servidor MCP somente leitura com serviços, contato e preparo de orçamento por WhatsApp da Nossa Arte, comunicação visual em Arapiraca – AL. Nenhuma ferramenta envia mensagens.",
+  "serverInfo": {
+    "name": "nossaarte",
+    "title": "Nossa Arte",
+    "version": "1.2.0"
+  },
   "websiteUrl": "https://www.nossaarte.com.br/",
-  "transport": { "type": "webmcp" },
-  "capabilities": { "tools": { "listChanged": false } },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://www.nossaarte.com.br/mcp"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
   "tools": [
-    { "name": "listar_servicos", "description": "Lista os serviços da Nossa Arte com descrição e link." },
-    { "name": "obter_contato", "description": "Consulta endereço, telefone, WhatsApp e horário de atendimento." },
-    { "name": "iniciar_orcamento", "description": "Prepara um link de WhatsApp para revisão, sem enviar mensagens." }
+    {
+      "name": "listar_servicos",
+      "description": "Lista os serviços da Nossa Arte com descrição e link."
+    },
+    {
+      "name": "obter_contato",
+      "description": "Consulta endereço, telefone, WhatsApp e horário de atendimento."
+    },
+    {
+      "name": "iniciar_orcamento",
+      "description": "Prepara um link de WhatsApp para revisão, sem enviar mensagens."
+    }
   ]
 }

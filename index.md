@@ -19,4 +19,5 @@ Informe o serviço, as medidas, a quantidade e o prazo desejado, se souber. O [f
 
 - Telefone e [WhatsApp](https://wa.me/5582999655907) — (82) 99965-5907.
 - Atendimento de segunda a sexta, das 9h às 18h.
+- [Instagram oficial](https://www.instagram.com/agencianossaarte/) — @agencianossaarte.
 - [Contato e localização](https://www.nossaarte.com.br/contato.html) — Rua Costa Cavalcante, 1053, Cavaco, Arapiraca – AL, CEP 57306-420.
