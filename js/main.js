@@ -46,37 +46,42 @@
       card.hidden = button.dataset.filter !== 'todos' && card.dataset.category !== button.dataset.filter;
       if (!card.hidden) visible.push(card);
     });
-    $('#filter-status').textContent = `${visible.length} ${visible.length === 1 ? 'estudo visual disponível' : 'estudos visuais disponíveis'}.`;
+    $('#filter-status').textContent = `${visible.length} ${visible.length === 1 ? 'projeto disponível' : 'projetos disponíveis'}.`;
     if (window.gsap && !motionPreference.matches) {
       window.gsap.fromTo(visible, { autoAlpha: 0, y: 15 }, { autoAlpha: 1, y: 0, duration: .35, stagger: .06, overwrite: true, clearProps: 'all' });
     }
     window.ScrollTrigger?.refresh();
   }));
 
-  const projects = {
-    fachada: { title: 'Uma fachada que convida.', category: 'Fachadas & letreiros', service: 'Fachadas e letreiros', image: 'img/projeto-fachada.svg', alt: 'Conceito de fachada Raízes com revestimento verde, letras-caixa e vitrines.', description: 'Um estudo de identidade aplicada à arquitetura: painel em ACM, letras-caixa com volume e uma paleta natural que acolhe desde o primeiro olhar.' },
-    impressao: { title: 'Ideias em grande formato.', category: 'Impressão digital', service: 'Impressão digital', image: 'img/projeto-impressao.svg', alt: 'Conceito de campanha gráfica em cartazes azuis, laranjas e lilases.', description: 'Tipografia expressiva e cores de alto contraste em uma campanha pensada para ocupar espaços. Uma possibilidade para banners, painéis e materiais promocionais.' },
-    adesivacao: { title: 'Sua marca em movimento.', category: 'Adesivação & envelopamento', service: 'Adesivação e envelopamento', image: 'img/projeto-adesivacao.svg', alt: 'Conceito de van envelopada em azul e laranja para a marca fictícia Órbita.', description: 'Um conceito de envelopamento de frota que transforma o veículo em um ponto de contato com a marca. Formas contínuas e boa leitura para comunicar em movimento.' },
-    sinalizacao: { title: 'Design que dá direção.', category: 'Sinalização', service: 'Sinalização', image: 'img/projeto-sinalizacao.svg', alt: 'Conceito de placas de sinalização verde-oliva para um ambiente corporativo.', description: 'Um sistema de orientação com placas em camadas, identificação de ambientes e hierarquia clara. Design integrado à arquitetura para tornar cada caminho mais simples.' }
+  const facadePhoto = { category: 'Fachadas e letreiros', service: 'Fachadas e letreiros' };
+  const studies = {
+    impressao: { category: 'Impressão digital', service: 'Impressão digital', description: 'Tipografia expressiva e cores de alto contraste em uma campanha pensada para ocupar espaços. Uma possibilidade para banners, painéis e materiais promocionais.' },
+    adesivacao: { category: 'Adesivação & envelopamento', service: 'Adesivação e envelopamento', description: 'Um conceito de envelopamento de frota que transforma o veículo em um ponto de contato com a marca. Formas contínuas e boa leitura para comunicar em movimento.' },
+    sinalizacao: { category: 'Sinalização', service: 'Sinalização', description: 'Um sistema de orientação com placas em camadas, identificação de ambientes e hierarquia clara. Design integrado à arquitetura para tornar cada caminho mais simples.' }
   };
   const modal = $('#project-modal');
+  const modalNote = $('.modal-note', modal);
   let modalTrigger = null;
   let modalService = '';
   $$('.project-open').forEach(button => button.addEventListener('click', () => {
-    const project = projects[button.dataset.project];
+    const isPhoto = Boolean(button.closest('.project-card--photo'));
+    const project = isPhoto ? facadePhoto : studies[button.dataset.project];
     modalTrigger = button;
     modalService = project.service;
-    $('#modal-title').textContent = project.title;
+    const image = $('.project-image img', button);
+    $('#modal-title').textContent = $('h3', button).textContent;
     $('#modal-category').textContent = project.category;
-    $('#modal-description').textContent = project.description;
-    $('#modal-image').src = project.image;
-    $('#modal-image').alt = project.alt;
+    $('#modal-description').textContent = project.description || $('.project-caption p', button).textContent;
+    $('#modal-image').src = image.src;
+    $('#modal-image').alt = image.alt;
+    modalNote.hidden = isPhoto;
+    modal.classList.toggle('project-modal--photo', isPhoto);
     if (typeof modal.showModal === 'function') {
       modal.showModal();
       document.body.classList.add('modal-open');
       $('.modal-close', modal).focus();
     } else {
-      window.open(project.image, '_blank', 'noopener,noreferrer');
+      window.open(image.src, '_blank', 'noopener,noreferrer');
     }
   }));
   $('.modal-close', modal).addEventListener('click', () => modal.close());

@@ -1030,6 +1030,14 @@ textarea:focus-visible {
   color: var(--navy);
 }
 
+.project-card--photo .project-category {
+  inset: 14px 14px auto auto;
+}
+
+.project-card--photo .project-category--bottom {
+  inset: auto auto 24px 18px;
+}
+
 .project-expand {
   position: absolute;
   right: 18px;
@@ -1115,6 +1123,17 @@ textarea:focus-visible {
   max-height: 52vh;
   object-fit: cover;
   background: var(--ice);
+}
+
+/* Mostra todo o letreiro na ampliação, inclusive em telas baixas. */
+.project-modal--photo {
+  width: min(860px, max(540px, 120dvh - 328px), calc(100% - 32px));
+}
+
+.project-modal.project-modal--photo>img {
+  height: auto;
+  max-height: none;
+  object-fit: contain;
 }
 
 .modal-close {

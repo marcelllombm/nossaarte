@@ -7,7 +7,7 @@
 - [Página inicial](https://www.nossaarte.com.br/) — apresentação da empresa.
 - [Sobre a Nossa Arte](https://www.nossaarte.com.br/sobre.html) — experiência e forma de trabalho em Arapiraca, AL.
 - [Serviços em Markdown](https://www.nossaarte.com.br/index.md) — resumo dos serviços e atendimento.
-- [Portfólio ilustrativo](https://www.nossaarte.com.br/#portfolio) — estudos conceituais, sem atribuição a clientes reais.
+- [Portfólio](https://www.nossaarte.com.br/#portfolio) — fotos das fachadas do Supermercado São Matheus, JC Costa Construção, JP Farma, MixMobi, Traquinana, Tais Querendo, Encanto Perfumaria, Felinto Fogos, AM Alimentos, Brahma, Oral Unic, Solar Vision, Suprema Pizzaria, Juara Restaurante, Conexão Estudos, Drogaria Real, Revestir, Arco-Íris Center, Sabor Alagoano, LGE Cestas Básicas, Guardare e WS Autocenter, além de estudos visuais.
 
 ## Serviços
 
