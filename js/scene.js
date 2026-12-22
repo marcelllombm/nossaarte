@@ -8,6 +8,8 @@
   const controls = container.querySelector('.scene-controls');
   const layersButton = document.getElementById('layers-toggle');
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const touchLayout = window.matchMedia('(hover: none), (pointer: coarse), (max-width: 650px)');
+  const AUTO_INTERVAL_SECONDS = 3.5;
   const TRANSITION_MS = 550;
   let renderer, gl, model, lights, layerTimeline, motionMedia;
   let resourcesReleased = false;
@@ -53,9 +55,11 @@
     model = window.NossaArteLogo.create(THREE);
     scene.add(model.root);
     lights = window.NossaArteLogo.light(THREE, scene);
+    if (touchLayout.matches) lights.key.shadow.mapSize.set(512, 512);
 
     const gsap = window.gsap;
     let disposed = false, visible = true, frame = 0, previous = 0, elapsed = 0;
+    let contextLost = false, autoElapsed = 0;
     let tickerAttached = false;
     let hovered = false, manual = null;
     // Start with the layers already exposed, as the hero's default presentation.
@@ -87,18 +91,21 @@
         .progress(1).pause();
     }
 
+    function canRender() {
+      return !disposed && !contextLost && visible && !document.hidden;
+    }
     function syncTransition() {
       if (preference.matches) {
         layerTimeline?.pause().progress(target);
         motion.amount = target;
         layerMotion.forEach(layer => { layer.amount = target; });
-      } else if (!visible || document.hidden || disposed) layerTimeline?.pause();
+      } else if (!canRender()) layerTimeline?.pause();
       else if (target) layerTimeline?.play();
       else layerTimeline?.reverse();
     }
     function gsapTick(time) { tick(time * 1000); }
     function requestFrame() {
-      if (disposed || !visible || document.hidden) return;
+      if (!canRender()) return;
       if (gsap) {
         // Subscribe after GSAP's update so the canvas uses this tick's interpolated values.
         if (!tickerAttached) {
@@ -132,13 +139,18 @@
     }
     function tick(time) {
       frame = 0;
-      if (disposed || !visible || document.hidden) { suspend(); return; }
+      if (!canRender()) { suspend(); return; }
       const delta = previous ? Math.min((time - previous) / 1000, .05) : 1 / 60;
       previous = time;
       // Respect the current motion preference even before its change event arrives.
       if (preference.matches) syncTransition();
       else {
         elapsed += delta;
+        // Touch has no hover. Use the visible scene's clock, including after a swipe or tab switch.
+        if (touchLayout.matches && !hovered) {
+          autoElapsed += delta;
+          if (autoElapsed >= AUTO_INTERVAL_SECONDS) setExpanded(!target);
+        }
         // A blocked GSAP CDN still leaves a working, reversible Three.js scene.
         if (!gsap) {
           const t = Math.min(1, Math.max(0, (time - transitionStart) / TRANSITION_MS));
@@ -153,6 +165,7 @@
     }
     function sync() { suspend(); syncTransition(); requestFrame(); }
     function setExpanded(expanded) {
+      autoElapsed = 0;
       const next = expanded ? 1 : 0;
       if (next === target) return;
       from = motion.amount;
@@ -188,6 +201,10 @@
       bounds = container.getBoundingClientRect();
       const { width, height } = bounds;
       if (!width || !height) return;
+      const ratio = Math.min(window.devicePixelRatio || 1, touchLayout.matches ? 1.5 : 2);
+      // Mobile browser toolbars trigger resize events even when the canvas hasn't changed.
+      if (canvas.width === Math.floor(width * ratio) && canvas.height === Math.floor(height * ratio)
+          && renderer.getPixelRatio() === ratio) return;
       const aspect = width / height;
       // Keep both assembled and exploded poses inside the same responsive frame.
       const viewHeight = Math.max(5.8, 5.8 / aspect);
@@ -196,23 +213,25 @@
       camera.top = viewHeight / 2;
       camera.bottom = -viewHeight / 2;
       camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(width, height, false);
+      renderer.setDrawingBufferSize(width, height, ratio);
       requestFrame();
     }
 
     listen(container, 'pointerenter', enter, { passive: true });
     listen(container, 'pointermove', move, { passive: true });
     listen(container, 'pointerleave', leave, { passive: true });
-    listen(container, 'pointercancel', reset, { passive: true });
+    listen(container, 'pointercancel', leave, { passive: true });
     listen(layersButton, 'click', toggleLayers);
     listen(container, 'keydown', event => { if (event.key === 'Escape') reset(); });
     listen(container, 'focusout', event => { if (!container.contains(event.relatedTarget) && !hovered) reset(); });
     if (!gsap) listen(preference, 'change', () => { pointer.targetX = pointer.targetY = 0; sync(); });
     listen(document, 'visibilitychange', sync);
+    listen(touchLayout, 'change', () => { autoElapsed = 0; resize(); });
     listen(window, 'resize', resize, { passive: true });
-    listen(window, 'scroll', () => { bounds = container.getBoundingClientRect(); }, { passive: true });
-    listen(window, 'blur', reset);
+    listen(window, 'scroll', () => {
+      if (hovered) bounds = container.getBoundingClientRect();
+    }, { passive: true });
+    listen(window, 'blur', () => { if (!touchLayout.matches || hovered) reset(); });
 
     // Picking shares the named parts used by the explosion hierarchy.
     const raycaster = new THREE.Raycaster();
@@ -238,7 +257,20 @@
       intersectionObserver?.disconnect();
       releaseResources();
     };
-    listen(canvas, 'webglcontextlost', event => { event.preventDefault(); dispose(); showFallback(); });
+    // Phones can reclaim the WebGL context while the browser is in the background.
+    // Keep Three.js and its restore handler alive until the page is actually disposed.
+    listen(canvas, 'webglcontextlost', event => {
+      event.preventDefault();
+      contextLost = true;
+      suspend();
+      showFallback();
+    });
+    listen(canvas, 'webglcontextrestored', () => {
+      contextLost = false;
+      resize();
+      revealLogo();
+      sync();
+    });
     listen(window, 'pagehide', event => {
       if (event.persisted) suspend();
       else { dispose(); renderer.forceContextLoss(); }
@@ -257,15 +289,18 @@
       });
     }
 
+    function revealLogo() {
+      renderer.render(scene, camera);
+      container.classList.add('is-loaded');
+      container.dataset.logoState = 'ready';
+      container.dataset.logoExpanded = String(Boolean(target));
+      canvas.removeAttribute('aria-hidden');
+      fallback.setAttribute('aria-hidden', 'true');
+      controls.hidden = false;
+    }
     resize();
     pose(0);
-    renderer.render(scene, camera); // Reveal only after a successful first frame, layers exposed.
-    container.classList.add('is-loaded');
-    container.dataset.logoState = 'ready';
-    container.dataset.logoExpanded = 'true';
-    canvas.removeAttribute('aria-hidden');
-    fallback.setAttribute('aria-hidden', 'true');
-    controls.hidden = false;
+    revealLogo();
     sync();
     container.dispatchEvent(new CustomEvent('logo:ready', { detail: { model, renderer, scene, camera, dispose, animation: layerTimeline } }));
   }
