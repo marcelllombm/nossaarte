@@ -334,10 +334,20 @@
 
   <main id="conteudo">
     <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <picture class="hero-background" aria-hidden="true">
-        <source srcset="img/bg-hero-site.webp" type="image/webp">
-        <img src="img/bg-hero-site.png" alt="" width="1328" height="1184" fetchpriority="high" decoding="async">
-      </picture>
+      <div class="hero-background" aria-hidden="true">
+        <div class="hero-slides">
+          <img class="is-active" src="img/fachada-jc-costa.webp" alt="JC Costa Construção"
+            width="1448" height="1086" fetchpriority="high" decoding="async">
+          <img src="img/fachada-revestir.webp" alt="Revestir Pisos e Revestimentos"
+            width="1448" height="1086" fetchpriority="low" decoding="async">
+          <img src="img/fachada-jp-farma.webp" alt="JP Farma"
+            width="1448" height="1086" fetchpriority="low" decoding="async">
+          <img src="img/fachada-suprema-pizzaria.webp" alt="Suprema Pizzaria"
+            width="1448" height="1086" fetchpriority="low" decoding="async">
+          <img src="img/fachada-solar-vision.webp" alt="Solar Vision"
+            width="1448" height="1086" fetchpriority="low" decoding="async">
+        </div>
+      </div>
       <div class="container hero-grid">
         <div class="hero-copy">
 
@@ -370,6 +380,23 @@
               <span>Entrega ágil<br>Acabamento premium</span>
             </div>
           </div>
+        </div>
+
+        <div class="hero-controls" role="group" aria-label="Fotos das fachadas" hidden>
+          <button class="hero-playback" type="button" aria-label="Pausar apresentação">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path class="pause" d="M9 6v12M15 6v12" stroke-width="3.5" />
+              <path class="play" d="M7 5l11 7-11 7Z" fill="currentColor" />
+            </svg>
+          </button>
+          <div class="hero-thumbs"></div>
+          <button class="hero-prev" type="button" aria-label="Fachada anterior">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+          </button>
+          <button class="hero-next" type="button" aria-label="Próxima fachada">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+          </button>
+          <span class="sr-only" aria-live="off"></span>
         </div>
 
         <div class="hero-visual" id="hero-visual" role="group" aria-label="Logo Nossa Arte em camadas">

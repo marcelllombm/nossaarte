@@ -384,56 +384,180 @@ textarea:focus-visible {
   display: none;
 }
 
-/* Hero: the real facade under navy ink, with the gold logo in the foreground. */
+/* Keep the shading behind the copy and controls, leaving the photos in full color. */
 .hero {
   --hero-copy: #d9e2f5;
-  --hero-muted: #bccbe5;
+  --hero-muted: #dce3ee;
   --hero-border: #a9bfe540;
+  --hero-shade: #0b1019;
+  --copy-edge: max(536px, 50% - 144px);
   position: relative;
   isolation: isolate;
+  display: grid;
+  grid-template-columns: 100%;
   padding-top: var(--header-height);
   overflow: hidden;
-  background: var(--navy-deep);
+  background: var(--hero-shade);
   color: var(--white);
 }
 
+.hero-background,
+.hero-grid {
+  grid-area: 1 / 1;
+  position: relative;
+}
+
 .hero-background {
-  position: absolute;
-  inset: var(--header-height) 0 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
 }
 
-.hero-background img {
+.hero-slides {
   position: absolute;
-  /* Extra coverage keeps the image edges outside the hero during parallax. */
-  inset: -32px;
-  width: calc(100% + 64px);
-  height: calc(100% + 64px);
-  max-width: none;
+  inset: 0;
+  isolation: isolate;
+}
+
+.hero-slides img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: center 24%;
-  filter: saturate(1.12) contrast(1.08);
+  object-position: 50% 46%;
+  opacity: 0;
+  transition-property: none;
+}
+
+.hero-slides img:nth-child(2) { object-position: 50% 63%; }
+.hero-slides img:nth-child(3) { object-position: 73% 65%; }
+.hero-slides img:nth-child(4) { object-position: 50% 37%; }
+.hero-slides img:nth-child(5) { object-position: 48% 22%; }
+
+.hero-slides .is-active {
+  z-index: 1;
+  opacity: 1;
+}
+
+@media (min-width: 1200px) {
+  /* Keep the two high-mounted signs near the top on wide displays. */
+  .hero-slides img:nth-child(3) { object-position: 73% calc(24% - 95px); }
+  .hero-slides img:nth-child(5) { object-position: 48% calc(15% - 52px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-slides img {
+    transform: scale(1.05);
+    transition: opacity .65s ease .2s, transform 0s .85s;
+  }
+
+  .hero-slides .is-active {
+    transform: scale(1);
+    transition: opacity .75s ease, transform 1.25s var(--ease);
+  }
 }
 
 .hero-background::after {
   content: "";
   position: absolute;
   inset: 0;
-  /* Directional ink keeps the copy readable while the facade retains its color. */
   background:
-    linear-gradient(0deg, var(--navy-deep) 0%, #070e35b3 16%, #070e3500 58%),
-    linear-gradient(90deg, #070e35fa 0%, #070e35ed 25%, #070e35cc 43%, #0a114273 63%, #0a114233 100%);
+    linear-gradient(0deg, rgb(0 0 0 / 65%), transparent 145px),
+    linear-gradient(90deg, rgb(6 9 14 / 78%), rgb(6 9 14 / 69%) var(--copy-edge),
+      transparent max(61%, var(--copy-edge) + 155px));
 }
 
 .hero :focus-visible {
   outline-color: var(--gold);
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .hero-background img {
-    will-change: transform;
+@media (min-width: 651px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-slides {
+    inset: -32px;
+  }
+}
+
+.hero-controls {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+}
+
+.hero-controls button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #ffffff54;
+  background: #070e3566;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  transition: transform .25s var(--ease), background-color .2s, border-color .2s;
+}
+
+.hero-controls .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.hero-playback:not(.is-paused) .play,
+.hero-playback.is-paused .pause {
+  display: none;
+}
+
+.hero-thumbs {
+  display: flex;
+  gap: 10px;
+  margin-inline: 10px;
+}
+
+.hero-thumbs button {
+  position: relative;
+  width: clamp(56px, 5vw, 78px);
+  height: 46px;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.hero-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .72;
+  transition: opacity .2s;
+}
+
+.hero-thumbs [aria-current] {
+  transform: translateY(-4px);
+  border-color: var(--white);
+  box-shadow: 0 0 0 2px var(--navy-deep), 0 0 0 4px var(--orange);
+}
+
+.hero-thumbs [aria-current] img,
+.hero-thumbs button:is(:hover, :focus-visible) img {
+  opacity: 1;
+}
+
+.hero-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--orange);
+  transform-origin: left;
+}
+
+@media (hover: hover) {
+  .hero-controls button:hover {
+    background-color: #ffffff26;
+    border-color: var(--white);
+    transform: translateY(-4px);
   }
 }
 
@@ -443,13 +567,19 @@ textarea:focus-visible {
   align-items: center;
   min-height: 690px;
   gap: 12px;
-  padding-block: 60px 58px;
+  padding-block: 40px 88px;
 }
 
 .hero-copy {
   position: relative;
   z-index: 2;
   padding-block: 10px;
+}
+
+.hero h1,
+.hero-description,
+.hero-proof {
+  text-shadow: 0 1px 4px rgb(0 0 0 / 65%);
 }
 
 .hero-badge {
@@ -499,7 +629,7 @@ textarea:focus-visible {
 
 .hero-description {
   max-width: 480px;
-  color: var(--hero-copy);
+  color: #f1f4fa;
   font-size: 16px;
   line-height: 1.85;
   margin-bottom: 29px;
@@ -1755,6 +1885,13 @@ textarea:focus-visible {
   }
 }
 
+@media (min-width: 1151px) and (max-height: 790px) {
+  .hero-grid {
+    min-height: 0;
+    padding-block: clamp(12px, 100vh - 708px, 38px) 66px;
+  }
+}
+
 @media(max-width:1150px) {
   .container {
     width: calc(100% - 72px);
@@ -1780,6 +1917,10 @@ textarea:focus-visible {
   .hero-grid {
     min-height: 640px;
     gap: 0;
+  }
+
+  .hero {
+    --copy-edge: 51%;
   }
 
   .hero h1 {
@@ -1914,7 +2055,16 @@ textarea:focus-visible {
   .hero-grid {
     grid-template-columns: 1.05fr 1fr;
     min-height: 600px;
-    padding-block: 45px;
+    padding-block: 35px 88px;
+  }
+
+  .hero-controls {
+    gap: 6px;
+  }
+
+  .hero-thumbs {
+    gap: 8px;
+    margin-inline: 6px;
   }
 
   .hero h1 {
@@ -2139,21 +2289,59 @@ textarea:focus-visible {
 
 /* Mobile: all content remains available, including controls and validation. */
 @media(max-width:650px) {
-  .hero-background img {
+  .hero-slides {
     top: auto;
-    height: 72%;
-    object-position: 45% top;
-    mask-image: linear-gradient(180deg, transparent, #000 22%);
+    height: 550px;
   }
 
+  /* Frame each sign between the thumbnails and the 3D logo. */
+  .hero-slides img {
+    top: -15%;
+    mask-image: linear-gradient(180deg, transparent, #000 12%, #000 78%, transparent);
+  }
+
+  .hero-slides img:nth-child(2) { top: -22%; }
+  .hero-slides img:nth-child(3) { top: -4%; }
+  .hero-slides img:nth-child(4) { top: -20%; }
+  .hero-slides img:nth-child(5) { top: 6%; }
+
   .hero-background::after {
-    background: linear-gradient(180deg,
-        var(--navy-deep) 0%,
-        #070e35f5 28%,
-        #070e35d9 46%,
-        #070e354d 65%,
-        #070e3580 83%,
-        var(--navy-deep) 100%);
+    background: linear-gradient(0deg, var(--hero-shade), transparent 110px, transparent 432px,
+        rgb(6 9 14 / 55%) 480px, var(--hero-shade) 545px);
+  }
+
+  .hero-controls {
+    position: relative;
+    inset: auto;
+    transform: none;
+    align-self: flex-start;
+    margin-top: 25px;
+    gap: 10px;
+    width: min(100%, 375px);
+  }
+
+  .hero-controls .hero-prev,
+  .hero-controls .hero-next {
+    display: none;
+  }
+
+  .hero-controls .hero-playback {
+    flex: none;
+    width: clamp(34px, 10vw, 44px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .hero-thumbs {
+    flex: 1;
+    margin: 0;
+    gap: 7px;
+  }
+
+  .hero-thumbs button {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
   }
 
   :root {
@@ -2753,6 +2941,41 @@ textarea:focus-visible {
   }
 }
 
+/* Leave room for the floating WhatsApp link on short screens. */
+@media (max-width: 650px) and (max-height: 749px) {
+  .hero-controls {
+    max-width: calc(100vw - 104px);
+    gap: 7px;
+  }
+
+  .hero-thumbs {
+    gap: 5px;
+  }
+}
+
+@media (max-width: 650px) and (max-height: 620px) {
+  .hero-grid {
+    padding-top: 18px;
+  }
+
+  .hero h1 {
+    margin-bottom: 23px;
+  }
+
+  .hero-description {
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .hero-proof {
+    margin-top: 16px;
+  }
+
+  .hero-controls {
+    margin-top: 20px;
+  }
+}
+
 @media(max-width:370px) {
   .container {
     width: calc(100% - 32px);
@@ -2794,6 +3017,11 @@ textarea:focus-visible {
 
   .hero-visual {
     height: 380px;
+  }
+
+  .hero-slides,
+  .hero-background::after {
+    bottom: -50px;
   }
 
   .expertise-strip .container>div {
