@@ -226,7 +226,7 @@
   <script defer src="js/config.js">
   </script>
   <script defer src="js/site.js?v=20261223-2"></script>
-  <script defer src="js/main.js?v=20261223-4">
+  <script defer src="js/main.js?v=20261223-5">
   </script>
   <script defer src="js/webmcp.js"></script>
   <script defer src="js/logo-model.js?v=20261223">
@@ -671,14 +671,14 @@
           <p>Veja fachadas, letreiros, totens, placas de sinalização, veículos adesivados e materiais de divulgação.</p>
         </div>
         <div class="portfolio-filters" role="group" aria-label="Filtrar projetos por categoria">
-          <button class="filter-button active" data-filter="todos" aria-pressed="true">Todos <span>61</span>
+          <button class="filter-button active" data-filter="todos" aria-pressed="true">Todos <span>60</span>
           </button>
           <button class="filter-button" data-filter="fachadas" aria-pressed="false">Fachadas</button>
           <button class="filter-button" data-filter="impressao" aria-pressed="false">Impressão digital</button>
           <button class="filter-button" data-filter="adesivacao" aria-pressed="false">Adesivação</button>
           <button class="filter-button" data-filter="sinalizacao" aria-pressed="false">Sinalização</button>
         </div>
-        <p id="filter-status" class="sr-only" aria-live="polite">61 projetos disponíveis.</p>
+        <p id="filter-status" class="sr-only" aria-live="polite">60 projetos disponíveis.</p>
         <!-- Os cartões reutilizam as fotos do slide quando disponíveis. O modal abre o original de src. -->
         <div class="portfolio-grid" id="portfolio-grid">
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-sao-matheus">
@@ -2196,34 +2196,8 @@
               </div>
             </button>
           </article>
-          <article class="project-card" data-category="sinalizacao">
-            <button class="project-open" data-project="sinalizacao"
-              aria-label="Ampliar estudo visual: Design que dá direção">
-              <div class="project-image">
-                <img src="img/projeto-sinalizacao.svg"
-                  alt="Estudo de placas direcionais em verde-oliva em ambiente arquitetônico claro" width="800"
-                  height="600" loading="lazy">
-                <span class="project-category">Sinalização</span>
-                <span class="project-expand">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-expand" />
-                  </svg>
-                </span>
-              </div>
-              <div class="project-caption">
-                <div>
-                  <h3>Design que dá direção.</h3>
-                  <p>Funcionalidade em cada detalhe.</p>
-                </div>
-                <span>Ver estudo<svg class="icon" aria-hidden="true">
-                    <use href="#i-plus" />
-                  </svg>
-                </span>
-              </div>
-            </button>
-          </article>
         </div>
-        <p class="portfolio-disclaimer">As fotos receberam tratamento digital. O estudo de sinalização é ilustrativo.</p>
+        <p class="portfolio-disclaimer">As fotos receberam tratamento digital.</p>
       </div>
     </section>
 
@@ -2445,7 +2419,7 @@
     <span>Vamos conversar?</span>
   </a>
 
-  <dialog class="project-modal" id="project-modal" aria-labelledby="modal-title" aria-describedby="modal-description">
+  <dialog class="project-modal project-modal--photo" id="project-modal" aria-labelledby="modal-title" aria-describedby="modal-description">
     <button class="modal-close icon-button" aria-label="Fechar visualização">
       <svg class="icon" aria-hidden="true">
         <use href="#i-close" />
@@ -2459,7 +2433,6 @@
       </h2>
       <p id="modal-description">
       </p>
-      <p class="modal-note">Estudo visual ilustrativo. Materiais e acabamentos são definidos conforme cada projeto.</p>
       <a class="button button-primary" id="modal-cta" href="#contato">Quero um projeto assim<svg class="icon"
           aria-hidden="true">
           <use href="#i-plus" />

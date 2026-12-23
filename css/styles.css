@@ -1362,11 +1362,6 @@ img[src$="/sinalizacao-formatura-abc.webp"] {
   max-width: 700px;
 }
 
-.modal-content>.modal-note {
-  margin-top: 14px;
-  font-size: 12px;
-}
-
 .modal-content .button {
   margin-top: 23px;
 }

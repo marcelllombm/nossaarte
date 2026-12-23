@@ -57,28 +57,24 @@
     fachadas: { category: 'Fachadas e letreiros', service: 'Fachadas e letreiros' },
     impressao: { category: 'Impressão digital', service: 'Impressão digital' },
     adesivacao: { category: 'Adesivação', service: 'Adesivação e envelopamento' },
-    sinalizacao: { category: 'Sinalização', service: 'Sinalização', description: 'Um sistema de orientação com placas em camadas, identificação de ambientes e hierarquia clara. Design integrado à arquitetura para tornar cada caminho mais simples.' }
+    sinalizacao: { category: 'Sinalização', service: 'Sinalização' }
   };
   const modal = $('#project-modal');
-  const modalNote = $('.modal-note', modal);
   let modalTrigger = null;
   let modalService = '';
   $$('.project-open').forEach(button => button.addEventListener('click', () => {
     const card = button.closest('.project-card');
-    const isPhoto = card.classList.contains('project-card--photo');
     const project = projectCategories[card.dataset.category];
     modalTrigger = button;
     modalService = project.service;
     const image = $('.project-image img', button);
     $('#modal-title').textContent = $('h3', button).textContent;
     $('#modal-category').textContent = project.category;
-    $('#modal-description').textContent = isPhoto ? $('.project-caption p', button).textContent : project.description;
+    $('#modal-description').textContent = $('.project-caption p', button).textContent;
     $('#modal-image').src = image.src;
     $('#modal-image').alt = image.alt;
-    modalNote.hidden = isPhoto;
-    modal.classList.toggle('project-modal--photo', isPhoto);
     const isPortrait = Number(image.getAttribute('height')) > Number(image.getAttribute('width'));
-    modal.classList.toggle('project-modal--portrait', isPhoto && isPortrait);
+    modal.classList.toggle('project-modal--portrait', isPortrait);
     if (typeof modal.showModal === 'function') {
       modal.showModal();
       document.body.classList.add('modal-open');

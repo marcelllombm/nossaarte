@@ -73,8 +73,6 @@ A [Nossa Arte](https://www.nossaarte.com.br/sobre.html) trabalha há mais de 20 
 - [Formatura do ABC](https://www.nossaarte.com.br/#sinalizacao-formatura-abc) — displays de formatura com recorte no contorno da foto e base de apoio.
 - [Oral Unic — Totem](https://www.nossaarte.com.br/#sinalizacao-oral-unic-totem) — totem externo com o símbolo da clínica, o site e o telefone.
 
-O [portfólio](https://www.nossaarte.com.br/#portfolio) também inclui um estudo visual de sinalização.
-
 A equipe confirma a região de atendimento, os materiais, os valores e os prazos de cada projeto.
 
 ## Como pedir um orçamento
