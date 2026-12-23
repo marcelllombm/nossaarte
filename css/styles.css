@@ -436,10 +436,10 @@ textarea:focus-visible {
   transition-property: none;
 }
 
-.hero-slides img:nth-child(2) { object-position: 50% 63%; }
-.hero-slides img:nth-child(3) { object-position: 73% 65%; }
-.hero-slides img:nth-child(4) { object-position: 50% 37%; }
-.hero-slides img:nth-child(5) { object-position: 48% 22%; }
+.hero-slides picture:nth-child(2) img { object-position: 50% 63%; }
+.hero-slides picture:nth-child(3) img { object-position: 73% 65%; }
+.hero-slides picture:nth-child(4) img { object-position: 50% 37%; }
+.hero-slides picture:nth-child(5) img { object-position: 48% 22%; }
 
 .hero-slides .is-active {
   z-index: 1;
@@ -448,8 +448,8 @@ textarea:focus-visible {
 
 @media (min-width: 1200px) {
   /* Keep the two high-mounted signs near the top on wide displays. */
-  .hero-slides img:nth-child(3) { object-position: 73% calc(24% - 95px); }
-  .hero-slides img:nth-child(5) { object-position: 48% calc(15% - 52px); }
+  .hero-slides picture:nth-child(3) img { object-position: 73% calc(24% - 95px); }
+  .hero-slides picture:nth-child(5) img { object-position: 48% calc(15% - 52px); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1155,14 +1155,19 @@ textarea:focus-visible {
   background: #f1f2f5;
 }
 
-.project-image>img {
+.project-image picture {
+  display: block;
+  height: 100%;
+}
+
+.project-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform .65s var(--ease);
 }
 
-.project-open:hover .project-image>img {
+.project-open:hover .project-image img {
   transform: scale(1.035);
 }
 
@@ -2319,10 +2324,10 @@ textarea:focus-visible {
     mask-image: linear-gradient(180deg, transparent, #000 12%, #000 78%, transparent);
   }
 
-  .hero-slides img:nth-child(2) { top: -22%; }
-  .hero-slides img:nth-child(3) { top: -4%; }
-  .hero-slides img:nth-child(4) { top: -20%; }
-  .hero-slides img:nth-child(5) { top: 6%; }
+  .hero-slides picture:nth-child(2) img { top: -22%; }
+  .hero-slides picture:nth-child(3) img { top: -4%; }
+  .hero-slides picture:nth-child(4) img { top: -20%; }
+  .hero-slides picture:nth-child(5) img { top: 6%; }
 
   .hero-background::after {
     background: linear-gradient(0deg, var(--hero-shade), transparent 110px, transparent 432px,
@@ -3091,7 +3096,7 @@ textarea:focus-visible {
   }
 
   .button:hover,
-  .project-open:hover .project-image>img,
+  .project-open:hover .project-image img,
   .project-open:hover .project-expand {
     transform: none;
   }

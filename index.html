@@ -15,14 +15,15 @@
   <meta property="og:title" content="Nossa Arte | Comunicação Visual e Impressão Digital">
   <meta property="og:description" content="Fachadas em ACM, letreiros 3D, impressão digital, adesivação e sinalização para sua empresa. Peça um orçamento à Nossa Arte pelo WhatsApp.">
   <meta property="og:url" content="https://www.nossaarte.com.br/">
-  <meta property="og:image" content="https://www.nossaarte.com.br/img/nossa-arte-social.jpg">
+  <meta property="og:image" content="https://www.nossaarte.com.br/img/nossa-arte-social.webp">
+  <meta property="og:image:type" content="image/webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Nossa Arte, comunicação visual e impressão digital">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Nossa Arte | Comunicação Visual e Impressão Digital">
   <meta name="twitter:description" content="Fachadas em ACM, letreiros 3D, impressão digital, adesivação e sinalização para sua empresa. Peça um orçamento à Nossa Arte pelo WhatsApp.">
-  <meta name="twitter:image" content="https://www.nossaarte.com.br/img/nossa-arte-social.jpg">
+  <meta name="twitter:image" content="https://www.nossaarte.com.br/img/nossa-arte-social.webp">
   <meta name="twitter:image:alt" content="Nossa Arte, comunicação visual e impressão digital">
   <script type="application/ld+json">
   {
@@ -34,8 +35,8 @@
         "name": "Nossa Arte",
         "url": "https://www.nossaarte.com.br/",
         "description": "Comunicação visual e impressão digital para empresas, do projeto técnico à instalação.",
-        "logo": "https://www.nossaarte.com.br/img/logo.png",
-        "image": "https://www.nossaarte.com.br/img/nossa-arte-social.jpg",
+        "logo": "https://www.nossaarte.com.br/img/logo.webp",
+        "image": "https://www.nossaarte.com.br/img/nossa-arte-social.webp",
         "telephone": "+5582999655907",
         "sameAs": [
           "https://www.instagram.com/agencianossaarte/"
@@ -145,7 +146,7 @@
         "about": {
           "@id": "https://www.nossaarte.com.br/#empresa"
         },
-        "primaryImageOfPage": "https://www.nossaarte.com.br/img/nossa-arte-social.jpg"
+        "primaryImageOfPage": "https://www.nossaarte.com.br/img/nossa-arte-social.webp"
       },
       {
         "@type": "Service",
@@ -216,8 +217,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261223-2">
-  <script defer src="js/hero-slider.js?v=20261223-2"></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261223-3">
+  <script defer src="js/hero-slider.js?v=20261223-3"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js">
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js">
@@ -310,7 +311,7 @@
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a class="brand" href="#inicio" aria-label="Nossa Arte, início">
-        <img src="img/logo-nossa-arte.png" alt="Nossa Arte" width="180" height="55" fetchpriority="high">
+        <img src="img/logo-nossa-arte.webp" alt="Nossa Arte" width="180" height="55" fetchpriority="high">
       </a>
       <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
         <a href="#inicio" aria-current="page">Início</a>
@@ -337,16 +338,31 @@
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <div class="hero-background" aria-hidden="true">
         <div class="hero-slides">
-          <img class="is-active" src="img/fachada-jc-costa.webp" alt="JC Costa Construção"
-            width="1448" height="1086" fetchpriority="high" decoding="async">
-          <img src="img/fachada-revestir.webp" alt="Revestir Pisos e Revestimentos"
-            width="1448" height="1086" fetchpriority="low" decoding="async">
-          <img src="img/fachada-jp-farma.webp" alt="JP Farma"
-            width="1448" height="1086" fetchpriority="low" decoding="async">
-          <img src="img/fachada-suprema-pizzaria.webp" alt="Suprema Pizzaria"
-            width="1448" height="1086" fetchpriority="low" decoding="async">
-          <img src="img/fachada-solar-vision.webp" alt="Solar Vision"
-            width="1448" height="1086" fetchpriority="low" decoding="async">
+          <picture>
+            <source media="(max-width: 960px)" srcset="img/preview/fachada-jc-costa.webp">
+            <img class="is-active" src="img/hero/fachada-jc-costa.webp" alt="JC Costa Construção"
+              width="1448" height="1086" fetchpriority="high" decoding="async">
+          </picture>
+          <picture>
+            <source media="(max-width: 960px)" srcset="img/preview/fachada-revestir.webp">
+            <img src="img/hero/fachada-revestir.webp" alt="Revestir Pisos e Revestimentos"
+              width="1448" height="1086" fetchpriority="low" decoding="async">
+          </picture>
+          <picture>
+            <source media="(max-width: 960px)" srcset="img/preview/fachada-jp-farma.webp">
+            <img src="img/hero/fachada-jp-farma.webp" alt="JP Farma"
+              width="1448" height="1086" fetchpriority="low" decoding="async">
+          </picture>
+          <picture>
+            <source media="(max-width: 960px)" srcset="img/preview/fachada-suprema-pizzaria.webp">
+            <img src="img/hero/fachada-suprema-pizzaria.webp" alt="Suprema Pizzaria"
+              width="1448" height="1086" fetchpriority="low" decoding="async">
+          </picture>
+          <picture>
+            <source media="(max-width: 960px)" srcset="img/preview/fachada-solar-vision.webp">
+            <img src="img/hero/fachada-solar-vision.webp" alt="Solar Vision"
+              width="1448" height="1086" fetchpriority="low" decoding="async">
+          </picture>
         </div>
       </div>
       <div class="container hero-grid">
@@ -406,7 +422,7 @@
           </canvas>
           <div class="logo-fallback" role="img" aria-label="Logo Nossa Arte azul-marinho e dourado">
             <span class="logo-placeholder" aria-hidden="true">na</span>
-            <img src="img/logo.png" alt="" width="416" height="416" fetchpriority="high" decoding="async">
+            <img src="img/logo.webp" alt="" width="416" height="416" fetchpriority="high" decoding="async">
           </div>
           <div class="scene-controls" hidden>
             <button id="layers-toggle" class="layers-toggle" type="button" aria-pressed="true"
@@ -663,11 +679,13 @@
           <button class="filter-button" data-filter="sinalizacao" aria-pressed="false">Sinalização</button>
         </div>
         <p id="filter-status" class="sr-only" aria-live="polite">25 projetos disponíveis.</p>
+        <!-- Os cartões reutilizam as fotos do slide quando disponíveis. O modal abre o original de src. -->
         <div class="portfolio-grid" id="portfolio-grid">
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-sao-matheus">
             <button class="project-open" data-project="sao-matheus" aria-label="Ampliar foto da fachada do Supermercado São Matheus" aria-haspopup="dialog">
               <div class="project-image">
-                <img src="img/fachada-sao-matheus.webp" alt="Fachada vermelha do Supermercado São Matheus com letras brancas em relevo e logotipo de carrinho de compras."
+                <img src="img/fachada-sao-matheus.webp" srcset="img/preview/fachada-sao-matheus.webp"
+                  alt="Fachada vermelha do Supermercado São Matheus com letras brancas em relevo e logotipo de carrinho de compras."
                   width="1448" height="1086" loading="lazy" decoding="async">
                 <span class="project-category">Fachadas</span>
                 <span class="project-expand">
@@ -691,8 +709,12 @@
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-jc-costa">
             <button class="project-open" data-project="jc-costa" aria-label="Ampliar foto da fachada da JC Costa Construção" aria-haspopup="dialog">
               <div class="project-image">
-                <img src="img/fachada-jc-costa.webp" alt="Vista completa da JC Costa Construção, com letreiro 3D, painel grafite, moldura laranja e duas entradas."
-                  width="1448" height="1086" loading="lazy" decoding="async">
+                <picture>
+                  <source media="(max-width: 960px)" srcset="img/preview/fachada-jc-costa.webp">
+                  <img src="img/fachada-jc-costa.webp" srcset="img/hero/fachada-jc-costa.webp"
+                    alt="Vista completa da JC Costa Construção, com letreiro 3D, painel grafite, moldura laranja e duas entradas."
+                    width="1448" height="1086" loading="lazy" decoding="async">
+                </picture>
                 <span class="project-category">Fachadas</span>
                 <span class="project-expand">
                   <svg class="icon" aria-hidden="true">
@@ -715,8 +737,12 @@
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-jp-farma">
             <button class="project-open" data-project="jp-farma" aria-label="Ampliar foto da fachada da JP Farma" aria-haspopup="dialog">
               <div class="project-image">
-                <img src="img/fachada-jp-farma.webp" alt="Totem azul com a cruz da JP Farma ao lado da entrada com moldura vermelha e letreiro em relevo."
-                  width="1448" height="1086" loading="lazy" decoding="async">
+                <picture>
+                  <source media="(max-width: 960px)" srcset="img/preview/fachada-jp-farma.webp">
+                  <img src="img/fachada-jp-farma.webp" srcset="img/hero/fachada-jp-farma.webp"
+                    alt="Totem azul com a cruz da JP Farma ao lado da entrada com moldura vermelha e letreiro em relevo."
+                    width="1448" height="1086" loading="lazy" decoding="async">
+                </picture>
                 <span class="project-category">Fachadas</span>
                 <span class="project-expand">
                   <svg class="icon" aria-hidden="true">
@@ -739,7 +765,8 @@
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-mixmobi">
             <button class="project-open" data-project="mixmobi" aria-label="Ampliar foto da fachada da MixMobi" aria-haspopup="dialog">
               <div class="project-image">
-                <img src="img/fachada-mixmobi.webp" alt="Letras brancas e laranjas da MixMobi sobre painel azul canelado, entre as marcas Watts e Moto Chefe."
+                <img src="img/fachada-mixmobi.webp" srcset="img/preview/fachada-mixmobi.webp"
+                  alt="Letras brancas e laranjas da MixMobi sobre painel azul canelado, entre as marcas Watts e Moto Chefe."
                   width="1448" height="1086" loading="lazy" decoding="async">
                 <span class="project-category">Fachadas</span>
                 <span class="project-expand">
@@ -763,7 +790,8 @@
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-traquinana">
             <button class="project-open" data-project="traquinana" aria-label="Ampliar foto da fachada da Traquinana" aria-haspopup="dialog">
               <div class="project-image">
-                <img src="img/fachada-traquinana.webp" alt="Fachada da Traquinana à noite, com letras coloridas de contorno iluminado sobre a porta amarela."
+                <img src="img/fachada-traquinana.webp" srcset="img/preview/fachada-traquinana.webp"
+                  alt="Fachada da Traquinana à noite, com letras coloridas de contorno iluminado sobre a porta amarela."
                   width="1448" height="1086" loading="lazy" decoding="async">
                 <span class="project-category project-category--bottom">Fachadas</span>
                 <span class="project-expand">
@@ -787,7 +815,8 @@
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-tais-querendo">
             <button class="project-open" data-project="tais-querendo" aria-label="Ampliar foto da fachada da Tais Querendo" aria-haspopup="dialog">
               <div class="project-image">
-                <img src="img/fachada-tais-querendo.webp" alt="Detalhe do letreiro da Tais Querendo, com uma fatia de pizza no lugar da letra A e fundo amarelo recortado."
+                <img src="img/fachada-tais-querendo.webp" srcset="img/preview/fachada-tais-querendo.webp"
+                  alt="Detalhe do letreiro da Tais Querendo, com uma fatia de pizza no lugar da letra A e fundo amarelo recortado."
                   width="1448" height="1086" loading="lazy" decoding="async">
                 <span class="project-category">Fachadas</span>
                 <span class="project-expand">
@@ -811,7 +840,8 @@
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-encanto-perfumaria">
             <button class="project-open" data-project="encanto-perfumaria" aria-label="Ampliar foto da fachada da Encanto Perfumaria" aria-haspopup="dialog">
               <div class="project-image">
-                <img src="img/fachada-encanto-perfumaria.webp" alt="Fachada da Encanto Perfumaria à noite, com letras douradas em relevo e duas folhas sobre a letra T."
+                <img src="img/fachada-encanto-perfumaria.webp" srcset="img/preview/fachada-encanto-perfumaria.webp"
+                  alt="Fachada da Encanto Perfumaria à noite, com letras douradas em relevo e duas folhas sobre a letra T."
                   width="1448" height="1086" loading="lazy" decoding="async">
                 <span class="project-category project-category--bottom">Fachadas</span>
                 <span class="project-expand">
@@ -835,7 +865,8 @@
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-felinto-fogos">
             <button class="project-open" data-project="felinto-fogos" aria-label="Ampliar foto da fachada da Felinto Fogos" aria-haspopup="dialog">
               <div class="project-image">
-                <img src="img/fachada-felinto-fogos.webp" alt="Fachada vermelha da Felinto Fogos ao anoitecer, com letreiro em degradê RGB, mascote de foguete e totem na calçada."
+                <img src="img/fachada-felinto-fogos.webp" srcset="img/preview/fachada-felinto-fogos.webp"
+                  alt="Fachada vermelha da Felinto Fogos ao anoitecer, com letreiro em degradê RGB, mascote de foguete e totem na calçada."
                   width="1448" height="1086" loading="lazy" decoding="async">
                 <span class="project-category project-category--bottom">Fachadas</span>
                 <span class="project-expand">
@@ -859,7 +890,8 @@
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-am-alimentos">
             <button class="project-open" data-project="am-alimentos" aria-label="Ampliar foto da fachada da AM Alimentos" aria-haspopup="dialog">
               <div class="project-image">
-                <img src="img/fachada-am-alimentos.webp" alt="Fachada verde da AM Alimentos com frisos laranja, carrinho de compras em relevo e luzes embutidas."
+                <img src="img/fachada-am-alimentos.webp" srcset="img/preview/fachada-am-alimentos.webp"
+                  alt="Fachada verde da AM Alimentos com frisos laranja, carrinho de compras em relevo e luzes embutidas."
                   width="1448" height="1086" loading="lazy" decoding="async">
                 <span class="project-category">Fachadas</span>
                 <span class="project-expand">
@@ -883,7 +915,8 @@
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-brahma">
             <button class="project-open" data-project="brahma" aria-label="Ampliar foto da fachada da Brahma" aria-haspopup="dialog">
               <div class="project-image">
-                <img src="img/fachada-brahma.webp" alt="Letras brancas da Brahma em relevo sobre painel vermelho brilhante, acima do revestimento amadeirado."
+                <img src="img/fachada-brahma.webp" srcset="img/preview/fachada-brahma.webp"
+                  alt="Letras brancas da Brahma em relevo sobre painel vermelho brilhante, acima do revestimento amadeirado."
                   width="1448" height="1086" loading="lazy" decoding="async">
                 <span class="project-category">Fachadas</span>
                 <span class="project-expand">
@@ -907,7 +940,8 @@
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-oral-unic">
             <button class="project-open" data-project="oral-unic" aria-label="Ampliar foto da fachada da Oral Unic" aria-haspopup="dialog">
               <div class="project-image">
-                <img src="img/fachada-oral-unic.webp" alt="Fachada da Oral Unic com logotipo turquesa, letras roxas e moldura roxa na porta de vidro."
+                <img src="img/fachada-oral-unic.webp" srcset="img/preview/fachada-oral-unic.webp"
+                  alt="Fachada da Oral Unic com logotipo turquesa, letras roxas e moldura roxa na porta de vidro."
                   width="1448" height="1086" loading="lazy" decoding="async">
                 <span class="project-category project-category--bottom">Fachadas</span>
                 <span class="project-expand">
@@ -931,8 +965,12 @@
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-solar-vision">
             <button class="project-open" data-project="solar-vision" aria-label="Ampliar foto da fachada da Solar Vision" aria-haspopup="dialog">
               <div class="project-image">
-                <img src="img/fachada-solar-vision.webp" alt="Painel azul da Solar Vision com símbolo de sol, letras brancas, faixa amarela e porta adesivada."
-                  width="1448" height="1086" loading="lazy" decoding="async">
+                <picture>
+                  <source media="(max-width: 960px)" srcset="img/preview/fachada-solar-vision.webp">
+                  <img src="img/fachada-solar-vision.webp" srcset="img/hero/fachada-solar-vision.webp"
+                    alt="Painel azul da Solar Vision com símbolo de sol, letras brancas, faixa amarela e porta adesivada."
+                    width="1448" height="1086" loading="lazy" decoding="async">
+                </picture>
                 <span class="project-category project-category--bottom">Fachadas</span>
                 <span class="project-expand">
                   <svg class="icon" aria-hidden="true">
@@ -955,8 +993,12 @@
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-suprema-pizzaria">
             <button class="project-open" data-project="suprema-pizzaria" aria-label="Ampliar foto da fachada da Suprema Pizzaria" aria-haspopup="dialog">
               <div class="project-image">
-                <img src="img/fachada-suprema-pizzaria.webp" alt="Fachada preta da Suprema Pizzaria com letreiro em escrita cursiva, símbolo de pizza e moldura laranja."
-                  width="1448" height="1086" loading="lazy" decoding="async">
+                <picture>
+                  <source media="(max-width: 960px)" srcset="img/preview/fachada-suprema-pizzaria.webp">
+                  <img src="img/fachada-suprema-pizzaria.webp" srcset="img/hero/fachada-suprema-pizzaria.webp"
+                    alt="Fachada preta da Suprema Pizzaria com letreiro em escrita cursiva, símbolo de pizza e moldura laranja."
+                    width="1448" height="1086" loading="lazy" decoding="async">
+                </picture>
                 <span class="project-category">Fachadas</span>
                 <span class="project-expand">
                   <svg class="icon" aria-hidden="true">
@@ -979,7 +1021,8 @@
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-juara-restaurante">
             <button class="project-open" data-project="juara-restaurante" aria-label="Ampliar foto da fachada do Juara Restaurante" aria-haspopup="dialog">
               <div class="project-image">
-                <img src="img/fachada-juara-restaurante.webp" alt="Fachada do Juara Restaurante com placa recortada e símbolo de folhas sobre ripas horizontais em tom vinho."
+                <img src="img/fachada-juara-restaurante.webp" srcset="img/preview/fachada-juara-restaurante.webp"
+                  alt="Fachada do Juara Restaurante com placa recortada e símbolo de folhas sobre ripas horizontais em tom vinho."
                   width="1448" height="1086" loading="lazy" decoding="async">
                 <span class="project-category project-category--bottom">Fachadas</span>
                 <span class="project-expand">
@@ -1003,7 +1046,8 @@
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-conexao-estudos">
             <button class="project-open" data-project="conexao-estudos" aria-label="Ampliar foto da fachada da Conexão Estudos" aria-haspopup="dialog">
               <div class="project-image">
-                <img src="img/fachada-conexao-estudos.webp" alt="Detalhe da fachada da Conexão Estudos com símbolo e letras em azul-escuro sobre painel amarelo."
+                <img src="img/fachada-conexao-estudos.webp" srcset="img/preview/fachada-conexao-estudos.webp"
+                  alt="Detalhe da fachada da Conexão Estudos com símbolo e letras em azul-escuro sobre painel amarelo."
                   width="1448" height="1086" loading="lazy" decoding="async">
                 <span class="project-category">Fachadas</span>
                 <span class="project-expand">
@@ -1027,7 +1071,8 @@
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-drogaria-real">
             <button class="project-open" data-project="drogaria-real" aria-label="Ampliar foto da fachada da Drogaria Real" aria-haspopup="dialog">
               <div class="project-image">
-                <img src="img/fachada-drogaria-real.webp" alt="Fachada azul da Drogaria Real à noite, com letras brancas e uma cruz vermelha com coração."
+                <img src="img/fachada-drogaria-real.webp" srcset="img/preview/fachada-drogaria-real.webp"
+                  alt="Fachada azul da Drogaria Real à noite, com letras brancas e uma cruz vermelha com coração."
                   width="1448" height="1086" loading="lazy" decoding="async">
                 <span class="project-category project-category--bottom">Fachadas</span>
                 <span class="project-expand">
@@ -1051,8 +1096,12 @@
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-revestir">
             <button class="project-open" data-project="revestir" aria-label="Ampliar foto da fachada da Revestir" aria-haspopup="dialog">
               <div class="project-image">
-                <img src="img/fachada-revestir.webp" alt="Fachada vermelha e amarela da Revestir Pisos e Revestimentos com letreiro branco e placa externa."
-                  width="1448" height="1086" loading="lazy" decoding="async">
+                <picture>
+                  <source media="(max-width: 960px)" srcset="img/preview/fachada-revestir.webp">
+                  <img src="img/fachada-revestir.webp" srcset="img/hero/fachada-revestir.webp"
+                    alt="Fachada vermelha e amarela da Revestir Pisos e Revestimentos com letreiro branco e placa externa."
+                    width="1448" height="1086" loading="lazy" decoding="async">
+                </picture>
                 <span class="project-category">Fachadas</span>
                 <span class="project-expand">
                   <svg class="icon" aria-hidden="true">
@@ -1075,7 +1124,8 @@
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-arco-iris-center">
             <button class="project-open" data-project="arco-iris-center" aria-label="Ampliar foto da fachada da loja Arco-Íris Center" aria-haspopup="dialog">
               <div class="project-image">
-                <img src="img/fachada-arco-iris-center.webp" alt="Fachada azul da Arco-Íris Center com letreiro branco e balões amarelos na entrada."
+                <img src="img/fachada-arco-iris-center.webp" srcset="img/preview/fachada-arco-iris-center.webp"
+                  alt="Fachada azul da Arco-Íris Center com letreiro branco e balões amarelos na entrada."
                   width="1448" height="1086" loading="lazy" decoding="async">
                 <span class="project-category project-category--bottom">Fachadas</span>
                 <span class="project-expand">
@@ -1099,7 +1149,8 @@
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-sabor-alagoano">
             <button class="project-open" data-project="sabor-alagoano" aria-label="Ampliar foto da fachada do Sabor Alagoano" aria-haspopup="dialog">
               <div class="project-image">
-                <img src="img/fachada-sabor-alagoano.webp" alt="Fachada do Sabor Alagoano à noite, com nome iluminado em azul, testeira vermelha e acabamento amadeirado."
+                <img src="img/fachada-sabor-alagoano.webp" srcset="img/preview/fachada-sabor-alagoano.webp"
+                  alt="Fachada do Sabor Alagoano à noite, com nome iluminado em azul, testeira vermelha e acabamento amadeirado."
                   width="1448" height="1086" loading="lazy" decoding="async">
                 <span class="project-category">Fachadas</span>
                 <span class="project-expand">
@@ -1123,7 +1174,8 @@
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-lge-cestas-basicas">
             <button class="project-open" data-project="lge-cestas-basicas" aria-label="Ampliar foto da fachada da LGE Cestas Básicas" aria-haspopup="dialog">
               <div class="project-image">
-                <img src="img/fachada-lge-cestas-basicas.webp" alt="Símbolo e letras da LGE Cestas Básicas sobre muro laranja com acabamento texturizado."
+                <img src="img/fachada-lge-cestas-basicas.webp" srcset="img/preview/fachada-lge-cestas-basicas.webp"
+                  alt="Símbolo e letras da LGE Cestas Básicas sobre muro laranja com acabamento texturizado."
                   width="1448" height="1086" loading="lazy" decoding="async">
                 <span class="project-category">Fachadas</span>
                 <span class="project-expand">
@@ -1147,7 +1199,8 @@
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-guardare">
             <button class="project-open" data-project="guardare" aria-label="Ampliar foto da fachada da Guardare" aria-haspopup="dialog">
               <div class="project-image">
-                <img src="img/fachada-guardare.webp" alt="Fachada de vidro da Guardare Corretora de Seguros com símbolo azul e letreiro branco."
+                <img src="img/fachada-guardare.webp" srcset="img/preview/fachada-guardare.webp"
+                  alt="Fachada de vidro da Guardare Corretora de Seguros com símbolo azul e letreiro branco."
                   width="1448" height="1086" loading="lazy" decoding="async">
                 <span class="project-category project-category--bottom">Fachadas</span>
                 <span class="project-expand">
@@ -1171,7 +1224,8 @@
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-ws-autocenter">
             <button class="project-open" data-project="ws-autocenter" aria-label="Ampliar foto da fachada da WS Autocenter" aria-haspopup="dialog">
               <div class="project-image">
-                <img src="img/fachada-ws-autocenter.webp" alt="Letreiro da WS Autocenter em preto, branco e vermelho, com cinco estrelas sobre o painel canelado."
+                <img src="img/fachada-ws-autocenter.webp" srcset="img/preview/fachada-ws-autocenter.webp"
+                  alt="Letreiro da WS Autocenter em preto, branco e vermelho, com cinco estrelas sobre o painel canelado."
                   width="1448" height="1086" loading="lazy" decoding="async">
                 <span class="project-category project-category--bottom">Fachadas</span>
                 <span class="project-expand">
@@ -1438,7 +1492,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo" href="#inicio" aria-label="Nossa Arte, início">
-            <img src="img/logo-azul.png" alt="Nossa Arte" width="190" height="58" loading="lazy">
+            <img src="img/logo-azul.webp" alt="Nossa Arte" width="190" height="58" loading="lazy">
           </a>
           <p>Ideias que ganham forma.<br>Marcas que ganham o mundo.</p>
           <a class="footer-social" id="instagram-link" href="https://www.instagram.com/agencianossaarte/" target="_blank"
@@ -1467,7 +1521,7 @@
         </div>
         <div class="footer-message">
           <span>Sua ideia.<br>Nossa arte.</span>
-          <img src="img/logo-a-branca.png" alt="" width="75" height="77" loading="lazy">
+          <img src="img/logo-a-branca.webp" alt="" width="75" height="77" loading="lazy">
         </div>
       </div>
       <div class="footer-bottom">

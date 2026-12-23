@@ -83,13 +83,19 @@
     const thumbnail = new Image();
     thumbnail.alt = '';
     thumbnail.fetchPriority = 'low';
-    thumbnail.src = image.src;
+    // Reuse the file chosen by <picture> instead of fetching the desktop photo on mobile.
+    function syncThumbnail() {
+      const source = image.currentSrc || image.src;
+      if (thumbnail.src !== source) thumbnail.src = source;
+      reveal(item);
+    }
+    if (image.complete) syncThumbnail();
+    image.addEventListener('load', syncThumbnail);
     button.appendChild(thumbnail);
     button.addEventListener('click', () => select(item));
     thumbs.appendChild(button);
 
     // A late image must not replace a newer selection. Skip any failed photos.
-    image.addEventListener('load', () => reveal(item), { once: true });
     image.addEventListener('error', () => {
       const index = items.indexOf(item);
       items.splice(index, 1);
