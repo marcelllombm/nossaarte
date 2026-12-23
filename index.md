@@ -2,6 +2,10 @@
 
 A [Nossa Arte](https://www.nossaarte.com.br/sobre.html) trabalha há mais de 20 anos com comunicação visual e impressão digital para empresas. A equipe acompanha o projeto técnico, a produção e a instalação.
 
+## Nossos parceiros
+
+Tainá Impressos, Atual Card, MaisLog.com, Revestir Pisos e Revestimentos, Itaipava, Grupo Petrópolis e Ouse Design.
+
 ## Serviços
 
 - [Fachadas e letreiros](https://www.nossaarte.com.br/#fachadas-e-letreiros) — fachadas em ACM, letreiros 3D, letras-caixa em aço, acrílico ou PVC e iluminação em LED.

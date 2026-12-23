@@ -511,8 +511,8 @@ textarea:focus-visible {
   height: 20px;
 }
 
-.hero-playback:not(.is-paused) .play,
-.hero-playback.is-paused .pause {
+:is(.hero-playback, .partners-toggle):not(.is-paused) .play,
+:is(.hero-playback, .partners-toggle).is-paused .pause {
   display: none;
 }
 
@@ -875,6 +875,119 @@ textarea:focus-visible {
   height: 5px;
   background: var(--navy);
   border-radius: 50%;
+}
+
+/* Partners: the list wraps until continuous playback is enabled. */
+.partners {
+  --logo-width: 192px;
+  --logo-height: 112px;
+  --logo-gap: 48px;
+  padding-block: 56px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.partners-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.partners-header h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+
+.partners-toggle {
+  flex: none;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 24px;
+  font-size: 14px;
+  gap: 8px;
+}
+
+.partners-toggle .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.partners-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px var(--logo-gap);
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+  list-style: none;
+}
+
+.partners-list li {
+  flex: none;
+  width: var(--logo-width);
+  height: var(--logo-height);
+}
+
+.partners-list img {
+  width: 100%;
+  max-width: 180px;
+  height: 100%;
+  padding-block: 8px;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+.partners-track.is-animated {
+  display: flex;
+  width: max-content;
+  animation: partners-scroll 35s linear infinite paused;
+}
+
+.partners-track.is-animated .partners-list {
+  flex: none;
+  flex-wrap: nowrap;
+  justify-content: space-around;
+  min-width: 100vw;
+  max-width: none;
+  padding-inline: calc(var(--logo-gap) / 2);
+}
+
+.partners-track.is-running {
+  animation-play-state: running;
+}
+
+@keyframes partners-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 650px) {
+  .partners {
+    --logo-width: min(144px, 50vw - 36px);
+    --logo-height: 94px;
+    --logo-gap: 32px;
+    padding-block: 40px;
+  }
+
+  .partners-header {
+    margin-bottom: 24px;
+  }
+
+  .partners-toggle {
+    width: 44px;
+    padding: 0;
+  }
+
+  .partners-toggle span {
+    display: none;
+  }
+
+  .partners-track.is-animated {
+    animation-duration: 31s;
+  }
 }
 
 /* Services: consistent hierarchy, generous spacing, useful material labels. */

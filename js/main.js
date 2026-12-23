@@ -26,6 +26,46 @@
     }).observe($('.site-footer'));
   }
 
+  const partnersTrack = $('#partners-track');
+  const partnersToggle = $('.partners-toggle');
+  // The second copy closes the loop without repeating names for screen readers.
+  const partnersCopy = $('.partners-list', partnersTrack).cloneNode(true);
+  partnersCopy.setAttribute('aria-hidden', 'true');
+  let partnersVisible = true;
+  let partnersPaused = false;
+
+  function syncPartners() {
+    const running = !motionPreference.matches && partnersVisible && !partnersPaused && !document.hidden;
+    partnersTrack.classList.toggle('is-running', running);
+  }
+
+  function updatePartnersMotion() {
+    partnersToggle.hidden = motionPreference.matches;
+    partnersTrack.classList.toggle('is-animated', !motionPreference.matches);
+    if (motionPreference.matches) partnersCopy.remove();
+    else partnersTrack.append(partnersCopy);
+    syncPartners();
+  }
+
+  partnersToggle.addEventListener('click', () => {
+    partnersPaused = !partnersPaused;
+    partnersToggle.classList.toggle('is-paused', partnersPaused);
+    const action = partnersPaused ? 'Continuar' : 'Pausar';
+    partnersToggle.setAttribute('aria-label', `${action} animação dos parceiros`);
+    $('span', partnersToggle).textContent = action;
+    syncPartners();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      partnersVisible = entry.isIntersecting;
+      syncPartners();
+    }).observe(partnersTrack);
+  }
+  document.addEventListener('visibilitychange', syncPartners);
+  if (motionPreference.addEventListener) motionPreference.addEventListener('change', updatePartnersMotion);
+  else motionPreference.addListener(updatePartnersMotion);
+  updatePartnersMotion();
+
   function selectService(value) {
     $('#service').value = value;
     $('#service').dispatchEvent(new Event('change', { bubbles: true }));
