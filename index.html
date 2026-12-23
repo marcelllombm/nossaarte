@@ -217,7 +217,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261223-5">
+  <link rel="stylesheet" href="css/styles.css?v=20261223-8">
   <script defer src="js/hero-slider.js?v=20261223-3"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js">
   </script>
@@ -226,7 +226,7 @@
   <script defer src="js/config.js">
   </script>
   <script defer src="js/site.js?v=20261223-2"></script>
-  <script defer src="js/main.js?v=20261223-3">
+  <script defer src="js/main.js?v=20261223-4">
   </script>
   <script defer src="js/webmcp.js"></script>
   <script defer src="js/logo-model.js?v=20261223">
@@ -668,17 +668,17 @@
             </p>
             <h2 id="portfolio-title">Imagine sua marca<br>no próximo projeto.</h2>
           </div>
-          <p>Veja fachadas, placas, veículos adesivados e materiais de divulgação, além de estudos de adesivação e sinalização.</p>
+          <p>Veja fachadas, letreiros, totens, placas de sinalização, veículos adesivados e materiais de divulgação.</p>
         </div>
         <div class="portfolio-filters" role="group" aria-label="Filtrar projetos por categoria">
-          <button class="filter-button active" data-filter="todos" aria-pressed="true">Todos <span>40</span>
+          <button class="filter-button active" data-filter="todos" aria-pressed="true">Todos <span>61</span>
           </button>
           <button class="filter-button" data-filter="fachadas" aria-pressed="false">Fachadas</button>
           <button class="filter-button" data-filter="impressao" aria-pressed="false">Impressão digital</button>
           <button class="filter-button" data-filter="adesivacao" aria-pressed="false">Adesivação</button>
           <button class="filter-button" data-filter="sinalizacao" aria-pressed="false">Sinalização</button>
         </div>
-        <p id="filter-status" class="sr-only" aria-live="polite">40 projetos disponíveis.</p>
+        <p id="filter-status" class="sr-only" aria-live="polite">61 projetos disponíveis.</p>
         <!-- Os cartões reutilizam as fotos do slide quando disponíveis. O modal abre o original de src. -->
         <div class="portfolio-grid" id="portfolio-grid">
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-sao-matheus">
@@ -1496,31 +1496,6 @@
               </div>
             </button>
           </article>
-          <article class="project-card project-card--photo" data-category="impressao" id="impressao-bar-da-cris">
-            <button class="project-open" data-project="bar-da-cris" aria-label="Ampliar foto do painel do Bar da Cris" aria-haspopup="dialog">
-              <div class="project-image project-image--wide">
-                <img src="img/impressao-bar-da-cris.webp" srcset="img/preview/impressao-bar-da-cris.webp"
-                  alt="Painel do Bar da Cris acima do telhado de barro, com o nome em branco entre duas marcas da Itaipava."
-                  width="1448" height="1086" loading="lazy" decoding="async">
-                <span class="project-category project-category--bottom">Impressão digital</span>
-                <span class="project-expand">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-expand" />
-                  </svg>
-                </span>
-              </div>
-              <div class="project-caption">
-                <div>
-                  <h3>Bar da Cris</h3>
-                  <p>Painel horizontal com o nome do bar e a marca Itaipava.</p>
-                </div>
-                <span>Ver foto<svg class="icon" aria-hidden="true">
-                    <use href="#i-plus" />
-                  </svg>
-                </span>
-              </div>
-            </button>
-          </article>
           <article class="project-card project-card--photo" data-category="impressao" id="impressao-mercadinho-zero-hora">
             <button class="project-open" data-project="mercadinho-zero-hora" aria-label="Ampliar foto da fachada do Mercadinho Zero Hora" aria-haspopup="dialog">
               <div class="project-image project-image--wide">
@@ -1646,14 +1621,13 @@
               </div>
             </button>
           </article>
-          <article class="project-card" data-category="adesivacao">
-            <button class="project-open" data-project="adesivacao"
-              aria-label="Ampliar estudo visual: Sua marca em movimento">
-              <div class="project-image">
-                <img src="img/projeto-adesivacao.svg"
-                  alt="Estudo de envelopamento de van branca com identidade azul e laranja" width="800" height="600"
-                  loading="lazy">
-                <span class="project-category">Adesivação & envelopamento</span>
+          <article class="project-card project-card--photo" data-category="adesivacao" id="adesivacao-esquinao-da-construcao">
+            <button class="project-open" data-project="esquinao-da-construcao" aria-label="Ampliar foto da vitrine do Esquinão da Construção" aria-haspopup="dialog">
+              <div class="project-image project-image--panoramic">
+                <img src="img/adesivacao-esquinao-da-construcao.webp" srcset="img/preview/adesivacao-esquinao-da-construcao.webp"
+                  alt="Vitrine do Esquinão da Construção com três adesivos no alto e uma faixa laranja com o logotipo sobre o vidro."
+                  width="1600" height="900" loading="lazy" decoding="async">
+                <span class="project-category">Adesivação</span>
                 <span class="project-expand">
                   <svg class="icon" aria-hidden="true">
                     <use href="#i-expand" />
@@ -1662,10 +1636,560 @@
               </div>
               <div class="project-caption">
                 <div>
-                  <h3>Sua marca em movimento.</h3>
-                  <p>Cada trajeto, uma nova conexão.</p>
+                  <h3>Esquinão da Construção</h3>
+                  <p>Adesivos na vitrine destacam as entregas e os canais de atendimento da loja.</p>
                 </div>
-                <span>Ver estudo<svg class="icon" aria-hidden="true">
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="sinalizacao" id="sinalizacao-agrobelem-ambientes">
+            <button class="project-open" data-project="sinalizacao-agrobelem-ambientes" aria-label="Ampliar foto das placas do Centro de Experiência do Produtor Rural" aria-haspopup="dialog">
+              <div class="project-image project-image--wide">
+                <img src="img/sinalizacao-agrobelem-ambientes.webp" srcset="img/preview/sinalizacao-agrobelem-ambientes.webp"
+                  alt="Placa suspensa da Estação Diagnóstico e placa de parede do Centro de Experiência do Produtor Rural."
+                  width="1448" height="1086" loading="lazy" decoding="async">
+                <span class="project-category">Sinalização</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Centro de Experiência do Produtor Rural</h3>
+                  <p>Placas suspensas e de parede identificam cada ambiente do centro.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="sinalizacao" id="sinalizacao-upa-noel-macedo-entrada">
+            <button class="project-open" data-project="sinalizacao-upa-noel-macedo-entrada" aria-label="Ampliar foto da entrada da UPA Noel Macedo" aria-haspopup="dialog">
+              <div class="project-image project-image--wide">
+                <img src="img/sinalizacao-upa-noel-macedo-entrada.webp" srcset="img/preview/sinalizacao-upa-noel-macedo-entrada.webp"
+                  alt="Faixa verde e branca com o nome da UPA Noel Macedo na entrada de vidro da recepção."
+                  width="1672" height="941" loading="lazy" decoding="async">
+                <span class="project-category">Sinalização</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>UPA Noel Macedo — Entrada</h3>
+                  <p>Faixa adesiva identifica a unidade e sinaliza as portas de vidro.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="sinalizacao" id="sinalizacao-agrobelem-totem">
+            <button class="project-open" data-project="sinalizacao-agrobelem-totem" aria-label="Ampliar foto do totem da Agrobelém" aria-haspopup="dialog">
+              <div class="project-image project-image--portrait">
+                <img src="img/sinalizacao-agrobelem-totem.webp" srcset="img/preview/sinalizacao-agrobelem-totem.webp"
+                  alt="Totem da Agrobelém à beira da estrada, com símbolo verde iluminado e três placas laterais."
+                  width="1086" height="1448" loading="lazy" decoding="async">
+                <span class="project-category project-category--bottom">Sinalização</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Agrobelém — Totem</h3>
+                  <p>Totem luminoso com três placas laterais que indicam os serviços do local.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="sinalizacao" id="sinalizacao-upa-noel-macedo-totem">
+            <button class="project-open" data-project="sinalizacao-upa-noel-macedo-totem" aria-label="Ampliar foto do totem da UPA Noel Macedo" aria-haspopup="dialog">
+              <div class="project-image project-image--portrait">
+                <img src="img/sinalizacao-upa-noel-macedo-totem.webp" srcset="img/preview/sinalizacao-upa-noel-macedo-totem.webp"
+                  alt="Totem verde e azul com a identificação UPA 24h, visto à noite junto à calçada."
+                  width="1086" height="1448" loading="lazy" decoding="async">
+                <span class="project-category project-category--bottom">Sinalização</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>UPA Noel Macedo — Totem</h3>
+                  <p>Totem na calçada identifica a unidade de pronto atendimento de Arapiraca.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="sinalizacao" id="sinalizacao-flat-heitor-ribeiro">
+            <button class="project-open" data-project="sinalizacao-flat-heitor-ribeiro" aria-label="Ampliar foto da placa de porta do Flat Heitor Ribeiro" aria-haspopup="dialog">
+              <div class="project-image project-image--square">
+                <img src="img/sinalizacao-flat-heitor-ribeiro.webp" srcset="img/preview/sinalizacao-flat-heitor-ribeiro.webp"
+                  alt="Número 04 recortado em placa prateada sobre base preta na porta de madeira do flat."
+                  width="1254" height="1254" loading="lazy" decoding="async">
+                <span class="project-category">Sinalização</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Flat Heitor Ribeiro</h3>
+                  <p>Placa de porta com numeração vazada e monograma dourado.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="sinalizacao" id="sinalizacao-atendimento">
+            <button class="project-open" data-project="sinalizacao-atendimento" aria-label="Ampliar foto da placa de atendimento" aria-haspopup="dialog">
+              <div class="project-image project-image--square">
+                <img src="img/sinalizacao-atendimento.webp" srcset="img/preview/sinalizacao-atendimento.webp"
+                  alt="Placa laranja com cantos arredondados e a palavra Atendimento em azul."
+                  width="1254" height="1254" loading="lazy" decoding="async">
+                <span class="project-category">Sinalização</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Setor de atendimento</h3>
+                  <p>Letras azuis em relevo identificam o setor sobre uma placa laranja.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="sinalizacao" id="sinalizacao-oral-unic-recepcao">
+            <button class="project-open" data-project="sinalizacao-oral-unic-recepcao" aria-label="Ampliar foto da recepção da Oral Unic" aria-haspopup="dialog">
+              <div class="project-image">
+                <img src="img/sinalizacao-oral-unic-recepcao.webp" srcset="img/preview/sinalizacao-oral-unic-recepcao.webp"
+                  alt="Balcão de recepção com detalhe roxo e logotipo da Oral Unic no painel de madeira."
+                  width="1448" height="1086" loading="lazy" decoding="async">
+                <span class="project-category">Sinalização</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Oral Unic — Recepção</h3>
+                  <p>Logotipo e faixas roxas no painel de madeira atrás do balcão.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="sinalizacao" id="sinalizacao-oral-unic-parede">
+            <button class="project-open" data-project="sinalizacao-oral-unic-parede" aria-label="Ampliar foto do letreiro de parede da Oral Unic" aria-haspopup="dialog">
+              <div class="project-image">
+                <img src="img/sinalizacao-oral-unic-parede.webp" srcset="img/preview/sinalizacao-oral-unic-parede.webp"
+                  alt="Nome Oral Unic em letras roxas e símbolo turquesa e roxo sobre parede branca."
+                  width="1448" height="1086" loading="lazy" decoding="async">
+                <span class="project-category">Sinalização</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Oral Unic — Letreiro</h3>
+                  <p>Letras individuais e símbolo da clínica aplicados diretamente na parede.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="sinalizacao" id="sinalizacao-doutora-sorriso">
+            <button class="project-open" data-project="sinalizacao-doutora-sorriso" aria-label="Ampliar foto da placa da Doutora Sorriso" aria-haspopup="dialog">
+              <div class="project-image project-image--square">
+                <img src="img/sinalizacao-doutora-sorriso.webp" srcset="img/preview/sinalizacao-doutora-sorriso.webp"
+                  alt="Placa turquesa em formato de dente com borda branca e a marca Doutora Sorriso."
+                  width="1254" height="1254" loading="lazy" decoding="async">
+                <span class="project-category project-category--bottom">Sinalização</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Doutora Sorriso</h3>
+                  <p>Placa em formato de dente com suporte lateral para fixação na parede.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="sinalizacao" id="sinalizacao-rs-cred">
+            <button class="project-open" data-project="sinalizacao-rs-cred" aria-label="Ampliar foto da placa da RS Cred" aria-haspopup="dialog">
+              <div class="project-image project-image--square">
+                <img src="img/sinalizacao-rs-cred.webp" srcset="img/preview/sinalizacao-rs-cred.webp"
+                  alt="Placa circular com monograma, letras pretas e lateral laranja presa a uma coluna."
+                  width="1254" height="1254" loading="lazy" decoding="async">
+                <span class="project-category project-category--bottom">Sinalização</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>RS Cred</h3>
+                  <p>Placa redonda perpendicular à fachada para quem passa pela calçada.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="sinalizacao" id="sinalizacao-nexson">
+            <button class="project-open" data-project="sinalizacao-nexson" aria-label="Ampliar foto do letreiro da Nexson" aria-haspopup="dialog">
+              <div class="project-image">
+                <img src="img/sinalizacao-nexson.webp" srcset="img/preview/sinalizacao-nexson.webp"
+                  alt="Letreiro dourado Nexson visto de baixo, com sombras das letras na parede cinza."
+                  width="1448" height="1086" loading="lazy" decoding="async">
+                <span class="project-category">Sinalização</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Nexson</h3>
+                  <p>Símbolo e letras douradas em relevo sobre um suporte preto.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="sinalizacao" id="sinalizacao-banheiro-acessivel">
+            <button class="project-open" data-project="sinalizacao-banheiro-acessivel" aria-label="Ampliar foto da placa do banheiro acessível" aria-haspopup="dialog">
+              <div class="project-image">
+                <img src="img/sinalizacao-banheiro-acessivel.webp" srcset="img/preview/sinalizacao-banheiro-acessivel.webp"
+                  alt="Placa cinza e turquesa com a palavra Banheiro e os símbolos feminino e de acessibilidade."
+                  width="1448" height="1086" loading="lazy" decoding="async">
+                <span class="project-category">Sinalização</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Banheiro acessível</h3>
+                  <p>Placa com pictogramas em relevo identifica o banheiro feminino acessível.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="sinalizacao" id="sinalizacao-suprema-pizzaria-salao">
+            <button class="project-open" data-project="sinalizacao-suprema-pizzaria-salao" aria-label="Ampliar foto dos painéis da Suprema Pizzaria" aria-haspopup="dialog">
+              <div class="project-image">
+                <img src="img/sinalizacao-suprema-pizzaria-salao.webp" srcset="img/preview/sinalizacao-suprema-pizzaria-salao.webp"
+                  alt="Painéis pretos com o nome da Suprema Pizzaria e uma fatia de pizza sob linhas de luz no teto."
+                  width="1448" height="1086" loading="lazy" decoding="async">
+                <span class="project-category project-category--bottom">Sinalização</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Suprema Pizzaria — Salão</h3>
+                  <p>Dois painéis iluminados levam o nome e o símbolo da pizzaria às paredes do salão.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="sinalizacao" id="sinalizacao-suprema-pizzaria-arco">
+            <button class="project-open" data-project="sinalizacao-suprema-pizzaria-arco" aria-label="Ampliar foto do painel em arco da Suprema Pizzaria" aria-haspopup="dialog">
+              <div class="project-image">
+                <img src="img/sinalizacao-suprema-pizzaria-arco.webp" srcset="img/preview/sinalizacao-suprema-pizzaria-arco.webp"
+                  alt="Logotipo branco e fatia de pizza sobre painel preto com moldura laranja em arco."
+                  width="1254" height="1254" loading="lazy" decoding="async">
+                <span class="project-category project-category--bottom">Sinalização</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Suprema Pizzaria — Painel</h3>
+                  <p>Moldura em arco destaca a marca sobre o fundo preto brilhante.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="sinalizacao" id="sinalizacao-sabor-alagoano">
+            <button class="project-open" data-project="sinalizacao-sabor-alagoano" aria-label="Ampliar foto do letreiro Sabor Alagoano" aria-haspopup="dialog">
+              <div class="project-image project-image--panoramic">
+                <img src="img/sinalizacao-sabor-alagoano.webp" srcset="img/preview/sinalizacao-sabor-alagoano.webp"
+                  alt="Letras pretas em relevo sobre a base branca e vinho do letreiro Sabor Alagoano."
+                  width="1672" height="941" loading="lazy" decoding="async">
+                <span class="project-category">Sinalização</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Sabor Alagoano</h3>
+                  <p>Letreiro recortado no formato da marca, com o nome da petiscaria em relevo.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="sinalizacao" id="sinalizacao-budweiser">
+            <button class="project-open" data-project="sinalizacao-budweiser" aria-label="Ampliar foto da placa Budweiser" aria-haspopup="dialog">
+              <div class="project-image project-image--panoramic">
+                <img src="img/sinalizacao-budweiser.webp" srcset="img/preview/sinalizacao-budweiser.webp"
+                  alt="Placa vermelha da Budweiser com logotipo branco em letra cursiva."
+                  width="1672" height="941" loading="lazy" decoding="async">
+                <span class="project-category">Sinalização</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Budweiser</h3>
+                  <p>Placa vermelha com recorte em forma de gravata e logotipo branco.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="sinalizacao" id="sinalizacao-antarctica-original">
+            <button class="project-open" data-project="sinalizacao-antarctica-original" aria-label="Ampliar foto do letreiro Antarctica Original" aria-haspopup="dialog">
+              <div class="project-image project-image--panoramic">
+                <img src="img/sinalizacao-antarctica-original.webp" srcset="img/preview/sinalizacao-antarctica-original.webp"
+                  alt="Letreiro aceso da Antarctica Original sobre a bancada da oficina."
+                  width="1672" height="941" loading="lazy" decoding="async">
+                <span class="project-category project-category--bottom">Sinalização</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Antarctica Original</h3>
+                  <p>Letreiro luminoso com face branca e letras em vermelho e azul.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="sinalizacao" id="sinalizacao-spaten">
+            <button class="project-open" data-project="sinalizacao-spaten" aria-label="Ampliar foto da placa Spaten" aria-haspopup="dialog">
+              <div class="project-image project-image--panoramic">
+                <img src="img/sinalizacao-spaten.webp" srcset="img/preview/sinalizacao-spaten.webp"
+                  alt="Placa verde da Spaten com escudo vermelho e letras brancas sobre uma mesa."
+                  width="1672" height="941" loading="lazy" decoding="async">
+                <span class="project-category">Sinalização</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Spaten</h3>
+                  <p>Placa verde com cantos recortados e moldura branca no contorno da marca.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="sinalizacao" id="sinalizacao-quintal-educar">
+            <button class="project-open" data-project="sinalizacao-quintal-educar" aria-label="Ampliar foto da placa Quintal Educar" aria-haspopup="dialog">
+              <div class="project-image project-image--square">
+                <img src="img/sinalizacao-quintal-educar.webp" srcset="img/preview/sinalizacao-quintal-educar.webp"
+                  alt="Placa Quintal Educar com ilustrações de dois alunos e letras em várias cores."
+                  width="1254" height="1254" loading="lazy" decoding="async">
+                <span class="project-category">Sinalização</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Quintal Educar</h3>
+                  <p>Placa escolar com recorte no contorno dos personagens e das letras coloridas.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="sinalizacao" id="sinalizacao-letreiro-acai">
+            <button class="project-open" data-project="sinalizacao-letreiro-acai" aria-label="Ampliar foto do letreiro de açaí" aria-haspopup="dialog">
+              <div class="project-image project-image--square">
+                <img src="img/sinalizacao-letreiro-acai.webp" srcset="img/preview/sinalizacao-letreiro-acai.webp"
+                  alt="Letreiro redondo com letras roxas, borda verde e um fruto de açaí com folha."
+                  width="1086" height="1448" loading="lazy" decoding="async">
+                <span class="project-category">Sinalização</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Letreiro de açaí</h3>
+                  <p>Letras em relevo e ilustração do fruto sobre uma placa circular.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="sinalizacao" id="sinalizacao-formatura-abc">
+            <button class="project-open" data-project="sinalizacao-formatura-abc" aria-label="Ampliar foto dos displays da formatura do ABC" aria-haspopup="dialog">
+              <div class="project-image project-image--tall">
+                <img src="img/sinalizacao-formatura-abc.webp" srcset="img/preview/sinalizacao-formatura-abc.webp"
+                  alt="Displays de formandos com becas azuis, capelos e diplomas com as letras ABC."
+                  width="720" height="1280" loading="lazy" decoding="async">
+                <span class="project-category project-category--bottom">Sinalização</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Formatura do ABC</h3>
+                  <p>Displays de formatura com recorte no contorno da foto e base de apoio.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="sinalizacao" id="sinalizacao-oral-unic-totem">
+            <button class="project-open" data-project="sinalizacao-oral-unic-totem" aria-label="Ampliar foto do totem da Oral Unic" aria-haspopup="dialog">
+              <div class="project-image project-image--tall">
+                <img src="img/sinalizacao-oral-unic-totem.webp" srcset="img/preview/sinalizacao-oral-unic-totem.webp"
+                  alt="Totem roxo com detalhe turquesa e placa branca no alto junto à fachada da Oral Unic."
+                  width="1086" height="1448" loading="lazy" decoding="async">
+                <span class="project-category project-category--bottom">Sinalização</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Oral Unic — Totem</h3>
+                  <p>Totem externo com o símbolo da clínica, o site e o telefone.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
                     <use href="#i-plus" />
                   </svg>
                 </span>
@@ -1699,7 +2223,7 @@
             </button>
           </article>
         </div>
-        <p class="portfolio-disclaimer">As fotos receberam tratamento digital. Os itens marcados como estudos são exemplos ilustrativos.</p>
+        <p class="portfolio-disclaimer">As fotos receberam tratamento digital. O estudo de sinalização é ilustrativo.</p>
       </div>
     </section>
 

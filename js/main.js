@@ -56,7 +56,7 @@
   const projectCategories = {
     fachadas: { category: 'Fachadas e letreiros', service: 'Fachadas e letreiros' },
     impressao: { category: 'Impressão digital', service: 'Impressão digital' },
-    adesivacao: { category: 'Adesivação & envelopamento', service: 'Adesivação e envelopamento', description: 'Um conceito de envelopamento de frota que transforma o veículo em um ponto de contato com a marca. Formas contínuas e boa leitura para comunicar em movimento.' },
+    adesivacao: { category: 'Adesivação', service: 'Adesivação e envelopamento' },
     sinalizacao: { category: 'Sinalização', service: 'Sinalização', description: 'Um sistema de orientação com placas em camadas, identificação de ambientes e hierarquia clara. Design integrado à arquitetura para tornar cada caminho mais simples.' }
   };
   const modal = $('#project-modal');

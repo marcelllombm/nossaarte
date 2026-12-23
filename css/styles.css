@@ -1163,8 +1163,16 @@ textarea:focus-visible {
   aspect-ratio: 3/4;
 }
 
+.project-image--tall {
+  aspect-ratio: 9/16;
+}
+
 .project-image--wide {
   aspect-ratio: 3/2;
+}
+
+.project-image--panoramic {
+  aspect-ratio: 16/9;
 }
 
 .project-image picture {
@@ -1181,6 +1189,15 @@ textarea:focus-visible {
 
 #impressao-doce-gourmet .project-image img {
   object-position: center 14%;
+}
+
+#sinalizacao-suprema-pizzaria-arco .project-image img {
+  object-position: center 4%;
+}
+
+/* Mantém os retratos originais dos formandos na miniatura e na ampliação. */
+img[src$="/sinalizacao-formatura-abc.webp"] {
+  filter: brightness(1.025) contrast(1.055);
 }
 
 .project-open:hover .project-image img {

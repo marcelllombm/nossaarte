@@ -44,14 +44,36 @@ A [Nossa Arte](https://www.nossaarte.com.br/sobre.html) trabalha há mais de 20 
 - [Igreja Atos](https://www.nossaarte.com.br/#impressao-igreja-atos) — painel de fachada com o símbolo da igreja e os horários dos cultos.
 - [Alisson Bebidas](https://www.nossaarte.com.br/#impressao-alisson-bebidas) — cavalete com a lista de produtos, horários e contatos para pedidos.
 - [JP Bebidas & Variedades](https://www.nossaarte.com.br/#impressao-jp-bebidas) — bandeira promocional com base de apoio para exposição na calçada.
-- [Bar da Cris](https://www.nossaarte.com.br/#impressao-bar-da-cris) — painel horizontal com o nome do bar e a marca Itaipava.
 - [Mercadinho Zero Hora](https://www.nossaarte.com.br/#impressao-mercadinho-zero-hora) — painel iluminado com o nome, o slogan e o WhatsApp do mercadinho.
 - [Atacadão de Móveis Smart](https://www.nossaarte.com.br/#adesivacao-atacadao-de-moveis-smart) — adesivação do capô, das portas e da caçamba com a marca da loja.
 - [SegurPro](https://www.nossaarte.com.br/#adesivacao-segurpro) — adesivação das portas em amarelo com o logotipo da empresa em preto.
 - [J. Anjos — Hatch](https://www.nossaarte.com.br/#adesivacao-j-anjos-hatch) — envelopamento em degradê azul com flocos de neve nas portas.
 - [J. Anjos — Picape](https://www.nossaarte.com.br/#adesivacao-j-anjos-picape) — adesivação da lateral e da tampa da caçamba com a identidade da frota.
+- [Esquinão da Construção](https://www.nossaarte.com.br/#adesivacao-esquinao-da-construcao) — adesivos na vitrine destacam as entregas e os canais de atendimento da loja.
+- [Centro de Experiência do Produtor Rural](https://www.nossaarte.com.br/#sinalizacao-agrobelem-ambientes) — placas suspensas e de parede identificam cada ambiente do centro.
+- [UPA Noel Macedo — Entrada](https://www.nossaarte.com.br/#sinalizacao-upa-noel-macedo-entrada) — faixa adesiva identifica a unidade e sinaliza as portas de vidro.
+- [Agrobelém — Totem](https://www.nossaarte.com.br/#sinalizacao-agrobelem-totem) — totem luminoso com três placas laterais que indicam os serviços do local.
+- [UPA Noel Macedo — Totem](https://www.nossaarte.com.br/#sinalizacao-upa-noel-macedo-totem) — totem na calçada identifica a unidade de pronto atendimento de Arapiraca.
+- [Flat Heitor Ribeiro](https://www.nossaarte.com.br/#sinalizacao-flat-heitor-ribeiro) — placa de porta com numeração vazada e monograma dourado.
+- [Setor de atendimento](https://www.nossaarte.com.br/#sinalizacao-atendimento) — letras azuis em relevo identificam o setor sobre uma placa laranja.
+- [Oral Unic — Recepção](https://www.nossaarte.com.br/#sinalizacao-oral-unic-recepcao) — logotipo e faixas roxas no painel de madeira atrás do balcão.
+- [Oral Unic — Letreiro](https://www.nossaarte.com.br/#sinalizacao-oral-unic-parede) — letras individuais e símbolo da clínica aplicados diretamente na parede.
+- [Doutora Sorriso](https://www.nossaarte.com.br/#sinalizacao-doutora-sorriso) — placa em formato de dente com suporte lateral para fixação na parede.
+- [RS Cred](https://www.nossaarte.com.br/#sinalizacao-rs-cred) — placa redonda perpendicular à fachada para quem passa pela calçada.
+- [Nexson](https://www.nossaarte.com.br/#sinalizacao-nexson) — símbolo e letras douradas em relevo sobre um suporte preto.
+- [Banheiro acessível](https://www.nossaarte.com.br/#sinalizacao-banheiro-acessivel) — placa com pictogramas em relevo identifica o banheiro feminino acessível.
+- [Suprema Pizzaria — Salão](https://www.nossaarte.com.br/#sinalizacao-suprema-pizzaria-salao) — dois painéis iluminados levam o nome e o símbolo da pizzaria às paredes do salão.
+- [Suprema Pizzaria — Painel](https://www.nossaarte.com.br/#sinalizacao-suprema-pizzaria-arco) — moldura em arco destaca a marca sobre o fundo preto brilhante.
+- [Sabor Alagoano](https://www.nossaarte.com.br/#sinalizacao-sabor-alagoano) — letreiro recortado no formato da marca, com o nome da petiscaria em relevo.
+- [Budweiser](https://www.nossaarte.com.br/#sinalizacao-budweiser) — placa vermelha com recorte em forma de gravata e logotipo branco.
+- [Antarctica Original](https://www.nossaarte.com.br/#sinalizacao-antarctica-original) — letreiro luminoso com face branca e letras em vermelho e azul.
+- [Spaten](https://www.nossaarte.com.br/#sinalizacao-spaten) — placa verde com cantos recortados e moldura branca no contorno da marca.
+- [Quintal Educar](https://www.nossaarte.com.br/#sinalizacao-quintal-educar) — placa escolar com recorte no contorno dos personagens e das letras coloridas.
+- [Letreiro de açaí](https://www.nossaarte.com.br/#sinalizacao-letreiro-acai) — letras em relevo e ilustração do fruto sobre uma placa circular.
+- [Formatura do ABC](https://www.nossaarte.com.br/#sinalizacao-formatura-abc) — displays de formatura com recorte no contorno da foto e base de apoio.
+- [Oral Unic — Totem](https://www.nossaarte.com.br/#sinalizacao-oral-unic-totem) — totem externo com o símbolo da clínica, o site e o telefone.
 
-O [portfólio](https://www.nossaarte.com.br/#portfolio) também inclui estudos visuais ilustrativos.
+O [portfólio](https://www.nossaarte.com.br/#portfolio) também inclui um estudo visual de sinalização.
 
 A equipe confirma a região de atendimento, os materiais, os valores e os prazos de cada projeto.
 
