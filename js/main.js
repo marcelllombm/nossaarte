@@ -53,9 +53,9 @@
     window.ScrollTrigger?.refresh();
   }));
 
-  const facadePhoto = { category: 'Fachadas e letreiros', service: 'Fachadas e letreiros' };
-  const studies = {
-    impressao: { category: 'Impressão digital', service: 'Impressão digital', description: 'Tipografia expressiva e cores de alto contraste em uma campanha pensada para ocupar espaços. Uma possibilidade para banners, painéis e materiais promocionais.' },
+  const projectCategories = {
+    fachadas: { category: 'Fachadas e letreiros', service: 'Fachadas e letreiros' },
+    impressao: { category: 'Impressão digital', service: 'Impressão digital' },
     adesivacao: { category: 'Adesivação & envelopamento', service: 'Adesivação e envelopamento', description: 'Um conceito de envelopamento de frota que transforma o veículo em um ponto de contato com a marca. Formas contínuas e boa leitura para comunicar em movimento.' },
     sinalizacao: { category: 'Sinalização', service: 'Sinalização', description: 'Um sistema de orientação com placas em camadas, identificação de ambientes e hierarquia clara. Design integrado à arquitetura para tornar cada caminho mais simples.' }
   };
@@ -64,18 +64,21 @@
   let modalTrigger = null;
   let modalService = '';
   $$('.project-open').forEach(button => button.addEventListener('click', () => {
-    const isPhoto = Boolean(button.closest('.project-card--photo'));
-    const project = isPhoto ? facadePhoto : studies[button.dataset.project];
+    const card = button.closest('.project-card');
+    const isPhoto = card.classList.contains('project-card--photo');
+    const project = projectCategories[card.dataset.category];
     modalTrigger = button;
     modalService = project.service;
     const image = $('.project-image img', button);
     $('#modal-title').textContent = $('h3', button).textContent;
     $('#modal-category').textContent = project.category;
-    $('#modal-description').textContent = project.description || $('.project-caption p', button).textContent;
+    $('#modal-description').textContent = isPhoto ? $('.project-caption p', button).textContent : project.description;
     $('#modal-image').src = image.src;
     $('#modal-image').alt = image.alt;
     modalNote.hidden = isPhoto;
     modal.classList.toggle('project-modal--photo', isPhoto);
+    const isPortrait = Number(image.getAttribute('height')) > Number(image.getAttribute('width'));
+    modal.classList.toggle('project-modal--portrait', isPhoto && isPortrait);
     if (typeof modal.showModal === 'function') {
       modal.showModal();
       document.body.classList.add('modal-open');

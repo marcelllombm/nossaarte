@@ -1155,6 +1155,18 @@ textarea:focus-visible {
   background: #f1f2f5;
 }
 
+.project-image--square {
+  aspect-ratio: 1;
+}
+
+.project-image--portrait {
+  aspect-ratio: 3/4;
+}
+
+.project-image--wide {
+  aspect-ratio: 3/2;
+}
+
 .project-image picture {
   display: block;
   height: 100%;
@@ -1165,6 +1177,10 @@ textarea:focus-visible {
   height: 100%;
   object-fit: cover;
   transition: transform .65s var(--ease);
+}
+
+#impressao-doce-gourmet .project-image img {
+  object-position: center 14%;
 }
 
 .project-open:hover .project-image img {
@@ -1288,6 +1304,15 @@ textarea:focus-visible {
   height: auto;
   max-height: none;
   object-fit: contain;
+}
+
+@media (min-width: 720px) {
+  .project-modal--portrait[open] {
+    display: grid;
+    grid-template-columns: min(50%, 49dvh) 1fr;
+    align-items: center;
+    width: min(860px, calc(100% - 32px), 49dvh + 420px);
+  }
 }
 
 .modal-close {
@@ -2708,10 +2733,6 @@ textarea:focus-visible {
   .portfolio-grid {
     grid-template-columns: 1fr;
     gap: 29px;
-  }
-
-  .project-image {
-    aspect-ratio: 4/3;
   }
 
   .project-category {

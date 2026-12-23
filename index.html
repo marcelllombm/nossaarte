@@ -217,7 +217,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261223-3">
+  <link rel="stylesheet" href="css/styles.css?v=20261223-5">
   <script defer src="js/hero-slider.js?v=20261223-3"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js">
   </script>
@@ -226,7 +226,7 @@
   <script defer src="js/config.js">
   </script>
   <script defer src="js/site.js?v=20261223-2"></script>
-  <script defer src="js/main.js?v=20261223-2">
+  <script defer src="js/main.js?v=20261223-3">
   </script>
   <script defer src="js/webmcp.js"></script>
   <script defer src="js/logo-model.js?v=20261223">
@@ -668,17 +668,17 @@
             </p>
             <h2 id="portfolio-title">Imagine sua marca<br>no próximo projeto.</h2>
           </div>
-          <p>Veja fotos de fachadas comerciais e estudos visuais de impressão, adesivação e sinalização.</p>
+          <p>Veja fachadas, placas, veículos adesivados e materiais de divulgação, além de estudos de adesivação e sinalização.</p>
         </div>
         <div class="portfolio-filters" role="group" aria-label="Filtrar projetos por categoria">
-          <button class="filter-button active" data-filter="todos" aria-pressed="true">Todos <span>25</span>
+          <button class="filter-button active" data-filter="todos" aria-pressed="true">Todos <span>40</span>
           </button>
           <button class="filter-button" data-filter="fachadas" aria-pressed="false">Fachadas</button>
           <button class="filter-button" data-filter="impressao" aria-pressed="false">Impressão digital</button>
           <button class="filter-button" data-filter="adesivacao" aria-pressed="false">Adesivação</button>
           <button class="filter-button" data-filter="sinalizacao" aria-pressed="false">Sinalização</button>
         </div>
-        <p id="filter-status" class="sr-only" aria-live="polite">25 projetos disponíveis.</p>
+        <p id="filter-status" class="sr-only" aria-live="polite">40 projetos disponíveis.</p>
         <!-- Os cartões reutilizam as fotos do slide quando disponíveis. O modal abre o original de src. -->
         <div class="portfolio-grid" id="portfolio-grid">
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-sao-matheus">
@@ -1246,13 +1246,37 @@
               </div>
             </button>
           </article>
-          <article class="project-card" data-category="impressao">
-            <button class="project-open" data-project="impressao"
-              aria-label="Ampliar estudo visual: Ideias em grande formato">
-              <div class="project-image">
-                <img src="img/projeto-impressao.svg"
-                  alt="Estudo de cartazes coloridos em laranja, azul e lilás com tipografia expressiva" width="800"
-                  height="600" loading="lazy">
+          <article class="project-card project-card--photo" data-category="impressao" id="impressao-doce-gourmet">
+            <button class="project-open" data-project="doce-gourmet" aria-label="Ampliar foto da fachada e do adesivo de parede da Doce Gourmet" aria-haspopup="dialog">
+              <div class="project-image project-image--square">
+                <img src="img/impressao-doce-gourmet.webp" srcset="img/preview/impressao-doce-gourmet.webp"
+                  alt="Fachada rosa da Doce Gourmet à noite. O logotipo da doceria se repete na parede interna."
+                  width="900" height="1600" loading="lazy" decoding="async">
+                <span class="project-category project-category--bottom">Impressão digital</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Doce Gourmet</h3>
+                  <p>Fachada completa em lona e adesivo de parede com o logotipo da doceria.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="impressao" id="impressao-phisios">
+            <button class="project-open" data-project="phisios" aria-label="Ampliar foto da placa da Phisios" aria-haspopup="dialog">
+              <div class="project-image project-image--square">
+                <img src="img/impressao-phisios.webp" srcset="img/preview/impressao-phisios.webp"
+                  alt="Placa turquesa da Phisios com moldura branca e lista de serviços de pilates e fisioterapia."
+                  width="1086" height="1448" loading="lazy" decoding="async">
                 <span class="project-category">Impressão digital</span>
                 <span class="project-expand">
                   <svg class="icon" aria-hidden="true">
@@ -1262,10 +1286,360 @@
               </div>
               <div class="project-caption">
                 <div>
-                  <h3>Ideias em grande formato.</h3>
-                  <p>Cor que chama. Qualidade que fica.</p>
+                  <h3>Phisios</h3>
+                  <p>Placa de parede com os serviços de fisioterapia e pilates da clínica.</p>
                 </div>
-                <span>Ver estudo<svg class="icon" aria-hidden="true">
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="impressao" id="impressao-suprema-pizzaria">
+            <button class="project-open" data-project="suprema-pizzaria" aria-label="Ampliar foto do painel da Suprema Pizzaria" aria-haspopup="dialog">
+              <div class="project-image">
+                <img src="img/impressao-suprema-pizzaria.webp" srcset="img/preview/impressao-suprema-pizzaria.webp"
+                  alt="Painel preto com o nome Suprema Pizzaria em letras brancas e uma fatia de pizza em amarelo e vermelho."
+                  width="1448" height="1086" loading="lazy" decoding="async">
+                <span class="project-category project-category--bottom">Impressão digital</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Suprema Pizzaria</h3>
+                  <p>Painel com iluminação direcionada para destacar a marca à noite.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="impressao" id="impressao-flat-heitor-ribeiro">
+            <button class="project-open" data-project="flat-heitor-ribeiro" aria-label="Ampliar foto da placa do Flat Heitor Ribeiro" aria-haspopup="dialog">
+              <div class="project-image">
+                <img src="img/impressao-flat-heitor-ribeiro.webp" srcset="img/preview/impressao-flat-heitor-ribeiro.webp"
+                  alt="Placa preta com a marca dourada do Flat Heitor Ribeiro acima da entrada do edifício cinza."
+                  width="1448" height="1086" loading="lazy" decoding="async">
+                <span class="project-category">Impressão digital</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Flat Heitor Ribeiro</h3>
+                  <p>Placa de entrada com monograma dourado sobre fundo preto.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="impressao" id="impressao-a-pernambucana">
+            <button class="project-open" data-project="a-pernambucana" aria-label="Ampliar foto da fachada da loja A Pernambucana" aria-haspopup="dialog">
+              <div class="project-image">
+                <img src="img/impressao-a-pernambucana.webp" srcset="img/preview/impressao-a-pernambucana.webp"
+                  alt="Fachada amarela da loja A Pernambucana com painéis nas duas ruas e anúncio na esquina."
+                  width="1448" height="1086" loading="lazy" decoding="async">
+                <span class="project-category project-category--bottom">Impressão digital</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>A Pernambucana</h3>
+                  <p>Fachada de esquina com painéis nas duas frentes e cartaz promocional.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="impressao" id="impressao-peca-ja">
+            <button class="project-open" data-project="peca-ja" aria-label="Ampliar foto da fachada da Peça Já Autopeças" aria-haspopup="dialog">
+              <div class="project-image">
+                <img src="img/impressao-peca-ja.webp" srcset="img/preview/impressao-peca-ja.webp"
+                  alt="Fachada da Peça Já Autopeças à noite, com logotipo central entre faixas amarelas e refletores."
+                  width="1536" height="1024" loading="lazy" decoding="async">
+                <span class="project-category project-category--bottom">Impressão digital</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Peça Já Autopeças</h3>
+                  <p>Painel de fachada em preto e amarelo com iluminação externa.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="impressao" id="impressao-pra-sorrir-livraria-arapiraca">
+            <button class="project-open" data-project="pra-sorrir-livraria-arapiraca" aria-label="Ampliar foto dos painéis da clínica Pra Sorrir e da Livraria Arapiraca" aria-haspopup="dialog">
+              <div class="project-image">
+                <img src="img/impressao-pra-sorrir-livraria-arapiraca.webp" srcset="img/preview/impressao-pra-sorrir-livraria-arapiraca.webp"
+                  alt="Painel roxo e verde da clínica Pra Sorrir acima do painel da Livraria Arapiraca, com letras brancas."
+                  width="1448" height="1086" loading="lazy" decoding="async">
+                <span class="project-category project-category--bottom">Impressão digital</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Pra Sorrir e Livraria Arapiraca</h3>
+                  <p>Painéis de grande formato para a clínica e a livraria na mesma fachada.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="impressao" id="impressao-igreja-atos">
+            <button class="project-open" data-project="igreja-atos" aria-label="Ampliar foto do painel da Igreja Atos" aria-haspopup="dialog">
+              <div class="project-image">
+                <img src="img/impressao-igreja-atos.webp" srcset="img/preview/impressao-igreja-atos.webp"
+                  alt="Painel preto da Igreja Atos com uma cruz no centro do logotipo branco e horários à esquerda."
+                  width="1448" height="1086" loading="lazy" decoding="async">
+                <span class="project-category">Impressão digital</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Igreja Atos</h3>
+                  <p>Painel de fachada com o símbolo da igreja e os horários dos cultos.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="impressao" id="impressao-alisson-bebidas">
+            <button class="project-open" data-project="alisson-bebidas" aria-label="Ampliar foto do cavalete da Alisson Bebidas" aria-haspopup="dialog">
+              <div class="project-image project-image--portrait">
+                <img src="img/impressao-alisson-bebidas.webp" srcset="img/preview/impressao-alisson-bebidas.webp"
+                  alt="Cavalete preto da Alisson Bebidas com duas colunas de produtos em branco e títulos amarelos."
+                  width="1086" height="1448" loading="lazy" decoding="async">
+                <span class="project-category">Impressão digital</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Alisson Bebidas</h3>
+                  <p>Cavalete com a lista de produtos, horários e contatos para pedidos.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="impressao" id="impressao-jp-bebidas">
+            <button class="project-open" data-project="jp-bebidas" aria-label="Ampliar foto da bandeira da JP Bebidas &amp; Variedades" aria-haspopup="dialog">
+              <div class="project-image project-image--portrait">
+                <img src="img/impressao-jp-bebidas.webp" srcset="img/preview/impressao-jp-bebidas.webp"
+                  alt="Bandeira vertical azul com a marca JP Bebidas &amp; Variedades em branco e amarelo e imagens de bebidas."
+                  width="1086" height="1448" loading="lazy" decoding="async">
+                <span class="project-category project-category--bottom">Impressão digital</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>JP Bebidas &amp; Variedades</h3>
+                  <p>Bandeira promocional com base de apoio para exposição na calçada.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="impressao" id="impressao-bar-da-cris">
+            <button class="project-open" data-project="bar-da-cris" aria-label="Ampliar foto do painel do Bar da Cris" aria-haspopup="dialog">
+              <div class="project-image project-image--wide">
+                <img src="img/impressao-bar-da-cris.webp" srcset="img/preview/impressao-bar-da-cris.webp"
+                  alt="Painel do Bar da Cris acima do telhado de barro, com o nome em branco entre duas marcas da Itaipava."
+                  width="1448" height="1086" loading="lazy" decoding="async">
+                <span class="project-category project-category--bottom">Impressão digital</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Bar da Cris</h3>
+                  <p>Painel horizontal com o nome do bar e a marca Itaipava.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="impressao" id="impressao-mercadinho-zero-hora">
+            <button class="project-open" data-project="mercadinho-zero-hora" aria-label="Ampliar foto da fachada do Mercadinho Zero Hora" aria-haspopup="dialog">
+              <div class="project-image project-image--wide">
+                <img src="img/impressao-mercadinho-zero-hora.webp" srcset="img/preview/impressao-mercadinho-zero-hora.webp"
+                  alt="Placa amarela do Mercadinho Zero Hora com letras vermelhas, relógio e foto de uma cliente com carrinho de compras."
+                  width="1672" height="941" loading="lazy" decoding="async">
+                <span class="project-category project-category--bottom">Impressão digital</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Mercadinho Zero Hora</h3>
+                  <p>Painel iluminado com o nome, o slogan e o WhatsApp do mercadinho.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="adesivacao" id="adesivacao-atacadao-de-moveis-smart">
+            <button class="project-open" data-project="atacadao-de-moveis-smart" aria-label="Ampliar foto da picape do Atacadão de Móveis Smart" aria-haspopup="dialog">
+              <div class="project-image">
+                <img src="img/adesivacao-atacadao-de-moveis-smart.webp" srcset="img/preview/adesivacao-atacadao-de-moveis-smart.webp"
+                  alt="Picape branca com faixas azuis e vermelhas e o nome Atacadão de Móveis Smart no capô e na porta."
+                  width="1448" height="1086" loading="lazy" decoding="async">
+                <span class="project-category">Adesivação</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Atacadão de Móveis Smart</h3>
+                  <p>Adesivação do capô, das portas e da caçamba com a marca da loja.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="adesivacao" id="adesivacao-segurpro">
+            <button class="project-open" data-project="segurpro" aria-label="Ampliar foto do carro da SegurPro" aria-haspopup="dialog">
+              <div class="project-image">
+                <img src="img/adesivacao-segurpro.webp" srcset="img/preview/adesivacao-segurpro.webp"
+                  alt="Vista lateral do carro de vigilância patrimonial da SegurPro, com portas amarelas e carroceria branca."
+                  width="1448" height="1086" loading="lazy" decoding="async">
+                <span class="project-category">Adesivação</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>SegurPro</h3>
+                  <p>Adesivação das portas em amarelo com o logotipo da empresa em preto.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="adesivacao" id="adesivacao-j-anjos-hatch">
+            <button class="project-open" data-project="j-anjos-hatch" aria-label="Ampliar foto do hatch da J. Anjos" aria-haspopup="dialog">
+              <div class="project-image">
+                <img src="img/adesivacao-j-anjos-hatch.webp" srcset="img/preview/adesivacao-j-anjos-hatch.webp"
+                  alt="Hatch da J. Anjos com faixa amarela, logotipo na porta dianteira e flocos de neve sobre o fundo azul."
+                  width="1448" height="1086" loading="lazy" decoding="async">
+                <span class="project-category">Adesivação</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>J. Anjos — Hatch</h3>
+                  <p>Envelopamento em degradê azul com flocos de neve nas portas.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="adesivacao" id="adesivacao-j-anjos-picape">
+            <button class="project-open" data-project="j-anjos-picape" aria-label="Ampliar foto da picape da J. Anjos" aria-haspopup="dialog">
+              <div class="project-image">
+                <img src="img/adesivacao-j-anjos-picape.webp" srcset="img/preview/adesivacao-j-anjos-picape.webp"
+                  alt="Picape da J. Anjos vista por trás, com a marca na tampa azul e um floco de neve na lateral."
+                  width="1448" height="1086" loading="lazy" decoding="async">
+                <span class="project-category">Adesivação</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>J. Anjos — Picape</h3>
+                  <p>Adesivação da lateral e da tampa da caçamba com a identidade da frota.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
                     <use href="#i-plus" />
                   </svg>
                 </span>
@@ -1325,7 +1699,7 @@
             </button>
           </article>
         </div>
-        <p class="portfolio-disclaimer">As fotos mostram fachadas comerciais. Os itens marcados como estudos são exemplos ilustrativos.</p>
+        <p class="portfolio-disclaimer">As fotos receberam tratamento digital. Os itens marcados como estudos são exemplos ilustrativos.</p>
       </div>
     </section>
 

@@ -7,7 +7,9 @@
 - [Página inicial](https://www.nossaarte.com.br/) — apresentação da empresa.
 - [Sobre a Nossa Arte](https://www.nossaarte.com.br/sobre.html) — experiência e forma de trabalho em Arapiraca, AL.
 - [Serviços em Markdown](https://www.nossaarte.com.br/index.md) — resumo dos serviços e atendimento.
-- [Portfólio](https://www.nossaarte.com.br/#portfolio) — fotos das fachadas do Supermercado São Matheus, JC Costa Construção, JP Farma, MixMobi, Traquinana, Tais Querendo, Encanto Perfumaria, Felinto Fogos, AM Alimentos, Brahma, Oral Unic, Solar Vision, Suprema Pizzaria, Juara Restaurante, Conexão Estudos, Drogaria Real, Revestir, Arco-Íris Center, Sabor Alagoano, LGE Cestas Básicas, Guardare e WS Autocenter, além de estudos visuais.
+- [Portfólio](https://www.nossaarte.com.br/#portfolio) — fotos das fachadas do Supermercado São Matheus, JC Costa Construção, JP Farma, MixMobi, Traquinana, Tais Querendo, Encanto Perfumaria, Felinto Fogos, AM Alimentos, Brahma, Oral Unic, Solar Vision, Suprema Pizzaria, Juara Restaurante, Conexão Estudos, Drogaria Real, Revestir, Arco-Íris Center, Sabor Alagoano, LGE Cestas Básicas, Guardare e WS Autocenter.
+- [Impressão digital no portfólio](https://www.nossaarte.com.br/#impressao-doce-gourmet) — fachadas, placas, cavalete e bandeira promocional para Doce Gourmet, Phisios, Suprema Pizzaria, Flat Heitor Ribeiro, A Pernambucana, Peça Já Autopeças, Pra Sorrir, Livraria Arapiraca, Igreja Atos, Alisson Bebidas, JP Bebidas & Variedades, Bar da Cris e Mercadinho Zero Hora.
+- [Adesivação no portfólio](https://www.nossaarte.com.br/#adesivacao-atacadao-de-moveis-smart) — veículos do Atacadão de Móveis Smart, da SegurPro e da frota da J. Anjos.
 
 ## Serviços
 
