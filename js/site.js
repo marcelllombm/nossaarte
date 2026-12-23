@@ -32,7 +32,8 @@
   }
   setMenu(false);
   menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
-  mobile.addEventListener('change', () => setMenu(false));
+  if (mobile.addEventListener) mobile.addEventListener('change', () => setMenu(false));
+  else mobile.addListener(() => setMenu(false));
   $$('a', menu).forEach(link => link.addEventListener('click', () => setMenu(false)));
   document.addEventListener('click', event => { if (!header.contains(event.target)) setMenu(false); });
   document.addEventListener('keydown', event => {

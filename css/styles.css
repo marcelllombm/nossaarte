@@ -413,15 +413,21 @@ textarea:focus-visible {
   pointer-events: none;
 }
 
-.hero-slides {
+.hero-slides,
+.hero-slides img,
+.hero-background::after {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.hero-slides {
   isolation: isolate;
 }
 
 .hero-slides img {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -460,8 +466,6 @@ textarea:focus-visible {
 
 .hero-background::after {
   content: "";
-  position: absolute;
-  inset: 0;
   background:
     linear-gradient(0deg, rgb(0 0 0 / 65%), transparent 145px),
     linear-gradient(90deg, rgb(6 9 14 / 78%), rgb(6 9 14 / 69%) var(--copy-edge),
@@ -545,12 +549,27 @@ textarea:focus-visible {
   opacity: 1;
 }
 
-.hero-progress {
-  position: absolute;
-  inset: auto 0 0;
-  height: 4px;
-  background: var(--orange);
-  transform-origin: left;
+@media (prefers-reduced-motion: no-preference) {
+  .hero-thumbs [aria-current]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--orange);
+    transform-origin: left;
+    animation: hero-progress var(--slide-duration) linear both paused;
+  }
+
+  .hero-controls.is-running .hero-thumbs [aria-current]::after {
+    animation-play-state: running;
+  }
+}
+
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 @media (hover: hover) {
@@ -2312,7 +2331,8 @@ textarea:focus-visible {
 
   .hero-controls {
     position: relative;
-    inset: auto;
+    left: auto;
+    bottom: auto;
     transform: none;
     align-self: flex-start;
     margin-top: 25px;
