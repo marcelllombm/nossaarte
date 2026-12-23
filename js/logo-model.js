@@ -23,12 +23,12 @@
     { id: 'monogram', color: 0x08005e, depth: .15, z: .20, offset: [-.23,-.10,1.30], tilt: [.025,-.04,-.035] }
   ];
 
-  function createShape(THREE, layer) {
+  function createShape(THREE, layer, segments) {
     const shape = new THREE.Shape();
     // Unique contour vertices avoid a duplicate endpoint pinching the circular bevel.
     function circle(path, radius, centerY = 0, clockwise = false) {
-      for (let i = 0; i < 128; i++) {
-        const angle = (clockwise ? -1 : 1) * i / 128 * Math.PI * 2;
+      for (let i = 0; i < segments; i++) {
+        const angle = (clockwise ? -1 : 1) * i / segments * Math.PI * 2;
         const x = Math.cos(angle) * radius, y = centerY + Math.sin(angle) * radius;
         if (i === 0) path.moveTo(x, y);
         else path.lineTo(x, y);
@@ -87,7 +87,7 @@
     return texture;
   }
 
-  function createNossaArteLogo(THREE) {
+  function createNossaArteLogo(THREE, { compact = false } = {}) {
     const root = new THREE.Group();
     root.name = 'nossa-arte-logo';
     const goldTexture = createGoldTexture(THREE);
@@ -110,12 +110,12 @@
         collider: { type: 'box', depth: layer.depth },
         fractureGroup: layer.id
       };
-      const geometry = new THREE.ExtrudeGeometry(createShape(THREE, layer), {
+      const geometry = new THREE.ExtrudeGeometry(createShape(THREE, layer, compact ? 80 : 128), {
         // The narrow concave joins of the mark need sharp edges to avoid bevel overlap.
         depth: layer.depth, bevelEnabled: layer.id !== 'monogram', steps: 1,
         bevelSize: layer.id === 'monogram' ? .012 : .022,
         bevelThickness: layer.id === 'monogram' ? .012 : .022,
-        bevelSegments: 3, curveSegments: layer.radius ? 48 : 12
+        bevelSegments: compact ? 2 : 3, curveSegments: layer.radius ? 48 : 12
       });
       if (layer.id === 'gold-core') {
         const positions = geometry.attributes.position, uv = geometry.attributes.uv;

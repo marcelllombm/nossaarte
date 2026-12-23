@@ -10,7 +10,8 @@
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const touchLayout = window.matchMedia('(hover: none), (pointer: coarse), (max-width: 650px)');
   const AUTO_INTERVAL_SECONDS = 3.5;
-  const TRANSITION_MS = 550;
+  const DESKTOP_DURATION = .55;
+  const MOBILE_DURATION = 1.7;
   let renderer, gl, model, lights, layerTimeline, motionMedia;
   let resourcesReleased = false;
   function releaseResources() {
@@ -52,7 +53,7 @@
     const scene = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(-3, 3, 3, -3, .1, 40);
     camera.position.set(0, 0, 12);
-    model = window.NossaArteLogo.create(THREE);
+    model = window.NossaArteLogo.create(THREE, { compact: touchLayout.matches });
     scene.add(model.root);
     lights = window.NossaArteLogo.light(THREE, scene);
     if (touchLayout.matches) lights.key.shadow.mapSize.set(512, 512);
@@ -66,7 +67,7 @@
     // GSAP records the assembled origin, then seeks to the exposed initial presentation.
     const motion = { amount: gsap ? 0 : 1 };
     const layerMotion = model.parts.map(() => ({ amount: gsap ? 0 : 1 }));
-    let target = 1, from = 1, transitionStart = 0;
+    let target = 1, playhead = 1;
     let bounds = container.getBoundingClientRect();
     const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
     const removers = [];
@@ -76,11 +77,12 @@
     };
 
     if (gsap) {
-      const duration = TRANSITION_MS / 1000;
+      const duration = DESKTOP_DURATION;
       const stagger = .03;
       // One reusable timeline reverses from its current playhead on rapid enter/leave.
       // Animate plain state objects; Three.js owns all mesh transforms and rendering.
-      layerTimeline = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut' } })
+      const ease = touchLayout.matches ? 'sine.inOut' : 'power2.inOut';
+      layerTimeline = gsap.timeline({ paused: true, defaults: { ease } })
         .addLabel('assembled', 0)
         .to(motion, { amount: 1, duration }, 0)
         .to(layerMotion, {
@@ -96,12 +98,25 @@
     }
     function syncTransition() {
       if (preference.matches) {
+        playhead = target;
         layerTimeline?.pause().progress(target);
         motion.amount = target;
         layerMotion.forEach(layer => { layer.amount = target; });
-      } else if (!canRender()) layerTimeline?.pause();
+      } else if (!canRender() || touchLayout.matches) layerTimeline?.pause();
       else if (target) layerTimeline?.play();
       else layerTimeline?.reverse();
+    }
+    function advanceLayers(delta) {
+      // A delayed frame on a phone should not skip a large part of the movement.
+      if (playhead === target) return;
+      const step = touchLayout.matches ? Math.min(delta, 1 / 30) / MOBILE_DURATION : delta / DESKTOP_DURATION;
+      playhead = target ? Math.min(1, playhead + step) : Math.max(0, playhead - step);
+      if (layerTimeline) {
+        layerTimeline.progress(playhead);
+      } else {
+        motion.amount = playhead * playhead * (3 - 2 * playhead);
+        layerMotion.forEach(layer => { layer.amount = motion.amount; });
+      }
     }
     function gsapTick(time) { tick(time * 1000); }
     function requestFrame() {
@@ -151,12 +166,7 @@
           autoElapsed += delta;
           if (autoElapsed >= AUTO_INTERVAL_SECONDS) setExpanded(!target);
         }
-        // A blocked GSAP CDN still leaves a working, reversible Three.js scene.
-        if (!gsap) {
-          const t = Math.min(1, Math.max(0, (time - transitionStart) / TRANSITION_MS));
-          motion.amount = from + (target - from) * t * t * (3 - 2 * t);
-          layerMotion.forEach(layer => { layer.amount = motion.amount; });
-        }
+        if (touchLayout.matches || !gsap) advanceLayers(delta);
       }
       pose(delta);
       renderer.render(scene, camera);
@@ -168,9 +178,7 @@
       autoElapsed = 0;
       const next = expanded ? 1 : 0;
       if (next === target) return;
-      from = motion.amount;
       target = next;
-      transitionStart = performance.now();
       layersButton.setAttribute('aria-pressed', String(expanded));
       layersButton.querySelector('span').textContent = expanded ? 'Remontar logo' : 'Explorar camadas';
       container.dataset.logoExpanded = String(expanded);
@@ -226,7 +234,12 @@
     listen(container, 'focusout', event => { if (!container.contains(event.relatedTarget) && !hovered) reset(); });
     if (!gsap) listen(preference, 'change', () => { pointer.targetX = pointer.targetY = 0; sync(); });
     listen(document, 'visibilitychange', sync);
-    listen(touchLayout, 'change', () => { autoElapsed = 0; resize(); });
+    listen(touchLayout, 'change', () => {
+      autoElapsed = 0;
+      if (layerTimeline) playhead = layerTimeline.progress();
+      resize();
+      sync();
+    });
     listen(window, 'resize', resize, { passive: true });
     listen(window, 'scroll', () => {
       if (hovered) bounds = container.getBoundingClientRect();
