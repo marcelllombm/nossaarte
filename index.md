@@ -17,9 +17,10 @@ Tainá Impressos, Atual Card, MaisLog.com, Revestir Pisos e Revestimentos, Itaip
 
 ## Portfólio
 
-- [Supermercado São Matheus](https://www.nossaarte.com.br/#fachada-sao-matheus) e [JC Costa Construção](https://www.nossaarte.com.br/#fachada-jc-costa) — fachadas em ACM e PVC expandido com letreiro 3D.
-- [JP Farma](https://www.nossaarte.com.br/#fachada-jp-farma) — letreiro 3D sobre a entrada e totem na calçada.
-- [MixMobi](https://www.nossaarte.com.br/#fachada-mixmobi) — letras em relevo sobre painel azul canelado.
+- [Supermercado São Matheus / Teotônio Vilela - AL](https://www.nossaarte.com.br/#fachada-sao-matheus) — Fachada em Telhas Galvanizada com Pintura Eletrostática, Letras em Caixa de ACM.
+- [JC Costa Construção / Igaci - AL](https://www.nossaarte.com.br/#fachada-jc-costa) — Fachada em Telhas Galvanizada com Pintura Eletrostática, Letras em Caixa de ACM.
+- [JP Farma / Arapiraca - AL](https://www.nossaarte.com.br/#fachada-jp-farma) — Totem em ACM, Iluminação interna e fachada tipo portico 3D sobre a entrada em ACM.
+- [MixMobi / Arapiraca - AL](https://www.nossaarte.com.br/#fachada-mixmobi) — Fachada em Telhas Galvanizada com Pintura Eletrostática, Letras em Caixa de ACM.
 - [Traquinana](https://www.nossaarte.com.br/#fachada-traquinana) — letreiro luminoso com contorno branco e letras coloridas.
 - [Tais Querendo](https://www.nossaarte.com.br/#fachada-tais-querendo) — letras 3D vermelhas sobre base amarela recortada.
 - [Encanto Perfumaria](https://www.nossaarte.com.br/#fachada-encanto-perfumaria) — letreiro 3D dourado em painel preto com iluminação direcionada.
@@ -38,6 +39,10 @@ Tainá Impressos, Atual Card, MaisLog.com, Revestir Pisos e Revestimentos, Itaip
 - [LGE Cestas Básicas](https://www.nossaarte.com.br/#fachada-lge-cestas-basicas) — letras brancas em relevo aplicadas diretamente no muro.
 - [Guardare](https://www.nossaarte.com.br/#fachada-guardare) — logotipo em relevo e letras brancas sobre painel ripado.
 - [WS Autocenter](https://www.nossaarte.com.br/#fachada-ws-autocenter) — placa recortada com letras em relevo sobre painel grafite.
+- [Angela Bar](https://www.nossaarte.com.br/#impressao-angela-bar) — lona com estrutura acima do telhado e faixa da Itaipava sob o beiral.
+- [Valdeci Bebidas](https://www.nossaarte.com.br/#impressao-valdeci-bebidas) — lona com estrutura fixada à fachada por suportes metálicos.
+- [Restaurante Alex Pezinho](https://www.nossaarte.com.br/#impressao-restaurante-alex-pezinho) — lona com estrutura em toda a largura da fachada, acima do toldo.
+- [Mercadinho Zero Hora](https://www.nossaarte.com.br/#impressao-mercadinho-zero-hora) — painel iluminado com o nome, o slogan e o WhatsApp do mercadinho.
 - [Doce Gourmet](https://www.nossaarte.com.br/#impressao-doce-gourmet) — fachada completa em lona e adesivo de parede com o logotipo da doceria.
 - [Phisios](https://www.nossaarte.com.br/#impressao-phisios) — placa de parede com os serviços de fisioterapia e pilates da clínica.
 - [Suprema Pizzaria](https://www.nossaarte.com.br/#impressao-suprema-pizzaria) — painel com iluminação direcionada para destacar a marca à noite.
@@ -48,7 +53,6 @@ Tainá Impressos, Atual Card, MaisLog.com, Revestir Pisos e Revestimentos, Itaip
 - [Igreja Atos](https://www.nossaarte.com.br/#impressao-igreja-atos) — painel de fachada com o símbolo da igreja e os horários dos cultos.
 - [Alisson Bebidas](https://www.nossaarte.com.br/#impressao-alisson-bebidas) — cavalete com a lista de produtos, horários e contatos para pedidos.
 - [JP Bebidas & Variedades](https://www.nossaarte.com.br/#impressao-jp-bebidas) — bandeira promocional com base de apoio para exposição na calçada.
-- [Mercadinho Zero Hora](https://www.nossaarte.com.br/#impressao-mercadinho-zero-hora) — painel iluminado com o nome, o slogan e o WhatsApp do mercadinho.
 - [Atacadão de Móveis Smart](https://www.nossaarte.com.br/#adesivacao-atacadao-de-moveis-smart) — adesivação do capô, das portas e da caçamba com a marca da loja.
 - [SegurPro](https://www.nossaarte.com.br/#adesivacao-segurpro) — adesivação das portas em amarelo com o logotipo da empresa em preto.
 - [J. Anjos — Hatch](https://www.nossaarte.com.br/#adesivacao-j-anjos-hatch) — envelopamento em degradê azul com flocos de neve nas portas.

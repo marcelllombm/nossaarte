@@ -217,8 +217,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261223-10">
-  <script defer src="js/hero-slider.js?v=20261223-3"></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261223-14">
+  <script defer src="js/hero-slider.js?v=20261223-4"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js">
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js">
@@ -231,7 +231,7 @@
   <script defer src="js/webmcp.js"></script>
   <script defer src="js/logo-model.js?v=20261223">
   </script>
-  <script defer src="js/scene.js?v=20261223">
+  <script defer src="js/scene.js?v=20261223-2">
   </script>
 </head>
 
@@ -377,8 +377,8 @@
               </svg>
             </span>
           </h1>
-          <p class="hero-description">A Nossa Arte cria projetos de comunicação visual para empresas, de fachadas em ACM
-            e letreiros 3D a impressão digital em grandes formatos e sinalização sob medida.</p>
+          <p class="hero-description">A Nossa Arte cria e executa projetos de comunicação visual de Fachadas em ACM,
+            Letreiros em 3D, Impressão Digital em Grandes formatos e Sinalização sob medida.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#contato">
               <svg class="icon" aria-hidden="true">
@@ -388,13 +388,14 @@
           </div>
           <div class="hero-proof">
             <div>
-              <strong>+ de 20 anos</strong> <span>de experiência</span>
+              <strong>+ de 20 anos</strong> <span>de experiência;</span><br>
+              <strong>+ de 100 projetos</strong> <span>entregues por ano.</span>
             </div>
             <div>
               <svg class="icon" aria-hidden="true">
                 <use href="#i-check" />
               </svg>
-              <span>Entrega ágil<br>Acabamento premium</span>
+              <span>Entrega ágil, Acabamento em Alto Padrão e Preço Justo.</span>
             </div>
           </div>
         </div>
@@ -425,6 +426,13 @@
             <img src="img/logo.webp" alt="" width="416" height="416" fetchpriority="high" decoding="async">
           </div>
           <div class="scene-controls" hidden>
+            <button class="scene-playback" type="button" aria-label="Pausar animação do logo"
+              aria-controls="hero-logo-canvas" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path class="pause" d="M9 6v12M15 6v12" stroke-width="3.5" />
+                <path class="play" d="M7 5l11 7-11 7Z" fill="currentColor" />
+              </svg>
+            </button>
             <button id="layers-toggle" class="layers-toggle" type="button" aria-pressed="true"
               aria-controls="hero-logo-canvas">
               <svg class="icon" aria-hidden="true">
@@ -494,7 +502,7 @@
               <span>
               </span>O que fazemos
             </p>
-            <h2 id="services-title">Sua marca em todos<br>os lugares certos.</h2>
+            <h2 id="services-title">do Projeto à Execução, Transformamos a sua Ideia em Realidade!</h2>
           </div>
           <p>Do pequeno detalhe ao grande formato.<br>Soluções completas para a sua empresa<br>ser vista, lembrada e
             reconhecida.</p>
@@ -632,7 +640,7 @@
             <span>
             </span>O jeito Nossa Arte
           </p>
-          <h2 id="difference-title">Não é só sobre<br>ser visto.<br>É sobre marcar.</h2>
+          <h2 id="difference-title">Uma Bela Loja por Fora Atrai Clientes<br>para Dentro.</h2>
           <p>Há mais de 20 anos, a Nossa Arte trabalha com comunicação visual e impressão digital.
             Nossa equipe acompanha cada etapa, do projeto técnico à produção e à instalação.</p>
           <a class="button button-primary" href="#contato">Vamos criar algo juntos<svg class="icon" aria-hidden="true">
@@ -703,18 +711,18 @@
           <p>Veja fachadas, letreiros, totens, placas de sinalização, veículos adesivados e materiais de divulgação.</p>
         </div>
         <div class="portfolio-filters" role="group" aria-label="Filtrar projetos por categoria">
-          <button class="filter-button active" data-filter="todos" aria-pressed="true">Todos <span>60</span>
+          <button class="filter-button active" data-filter="todos" aria-pressed="true">Todos <span>63</span>
           </button>
           <button class="filter-button" data-filter="fachadas" aria-pressed="false">Fachadas</button>
           <button class="filter-button" data-filter="impressao" aria-pressed="false">Impressão digital</button>
           <button class="filter-button" data-filter="adesivacao" aria-pressed="false">Adesivação</button>
           <button class="filter-button" data-filter="sinalizacao" aria-pressed="false">Sinalização</button>
         </div>
-        <p id="filter-status" class="sr-only" aria-live="polite">60 projetos disponíveis.</p>
+        <p id="filter-status" class="sr-only" aria-live="polite">63 projetos disponíveis.</p>
         <!-- Os cartões reutilizam as fotos do slide quando disponíveis. O modal abre o original de src. -->
         <div class="portfolio-grid" id="portfolio-grid">
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-sao-matheus">
-            <button class="project-open" data-project="sao-matheus" aria-label="Ampliar foto da fachada do Supermercado São Matheus" aria-haspopup="dialog">
+            <button class="project-open" data-project="sao-matheus" aria-label="Ampliar foto da fachada do Supermercado São Matheus em Teotônio Vilela - AL" aria-haspopup="dialog">
               <div class="project-image">
                 <img src="img/fachada-sao-matheus.webp" srcset="img/preview/fachada-sao-matheus.webp"
                   alt="Fachada vermelha do Supermercado São Matheus com letras brancas em relevo e logotipo de carrinho de compras."
@@ -728,8 +736,8 @@
               </div>
               <div class="project-caption">
                 <div>
-                  <h3>Supermercado São Matheus</h3>
-                  <p>Fachada em ACM e PVC expandido com letreiro 3D.</p>
+                  <h3>Supermercado São Matheus / Teotônio Vilela - AL</h3>
+                  <p>Fachada em Telhas Galvanizada com Pintura Eletrostática, Letras em Caixa de ACM.</p>
                 </div>
                 <span>Ver foto<svg class="icon" aria-hidden="true">
                     <use href="#i-plus" />
@@ -739,12 +747,12 @@
             </button>
           </article>
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-jc-costa">
-            <button class="project-open" data-project="jc-costa" aria-label="Ampliar foto da fachada da JC Costa Construção" aria-haspopup="dialog">
+            <button class="project-open" data-project="jc-costa" aria-label="Ampliar foto da fachada da JC Costa Construção em Igaci - AL" aria-haspopup="dialog">
               <div class="project-image">
                 <picture>
                   <source media="(max-width: 960px)" srcset="img/preview/fachada-jc-costa.webp">
                   <img src="img/fachada-jc-costa.webp" srcset="img/hero/fachada-jc-costa.webp"
-                    alt="Vista completa da JC Costa Construção, com letreiro 3D, painel grafite, moldura laranja e duas entradas."
+                    alt="Fachada da JC Costa Construção em Igaci - AL, com letras em caixa de ACM, painel grafite, moldura laranja e duas entradas."
                     width="1448" height="1086" loading="lazy" decoding="async">
                 </picture>
                 <span class="project-category">Fachadas</span>
@@ -756,8 +764,8 @@
               </div>
               <div class="project-caption">
                 <div>
-                  <h3>JC Costa Construção</h3>
-                  <p>Fachada em ACM e PVC expandido com letreiro 3D.</p>
+                  <h3>JC Costa Construção / Igaci - AL</h3>
+                  <p>Fachada em Telhas Galvanizada com Pintura Eletrostática, Letras em Caixa de ACM.</p>
                 </div>
                 <span>Ver foto<svg class="icon" aria-hidden="true">
                     <use href="#i-plus" />
@@ -767,7 +775,7 @@
             </button>
           </article>
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-jp-farma">
-            <button class="project-open" data-project="jp-farma" aria-label="Ampliar foto da fachada da JP Farma" aria-haspopup="dialog">
+            <button class="project-open" data-project="jp-farma" aria-label="Ampliar foto da fachada da JP Farma em Arapiraca - AL" aria-haspopup="dialog">
               <div class="project-image">
                 <picture>
                   <source media="(max-width: 960px)" srcset="img/preview/fachada-jp-farma.webp">
@@ -784,8 +792,8 @@
               </div>
               <div class="project-caption">
                 <div>
-                  <h3>JP Farma</h3>
-                  <p>Letreiro 3D sobre a entrada e totem na calçada.</p>
+                  <h3>JP Farma / Arapiraca - AL</h3>
+                  <p>Totem em ACM, Iluminação interna e fachada tipo portico 3D sobre a entrada em ACM.</p>
                 </div>
                 <span>Ver foto<svg class="icon" aria-hidden="true">
                     <use href="#i-plus" />
@@ -795,7 +803,7 @@
             </button>
           </article>
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-mixmobi">
-            <button class="project-open" data-project="mixmobi" aria-label="Ampliar foto da fachada da MixMobi" aria-haspopup="dialog">
+            <button class="project-open" data-project="mixmobi" aria-label="Ampliar foto da fachada da MixMobi em Arapiraca - AL" aria-haspopup="dialog">
               <div class="project-image">
                 <img src="img/fachada-mixmobi.webp" srcset="img/preview/fachada-mixmobi.webp"
                   alt="Letras brancas e laranjas da MixMobi sobre painel azul canelado, entre as marcas Watts e Moto Chefe."
@@ -809,8 +817,8 @@
               </div>
               <div class="project-caption">
                 <div>
-                  <h3>MixMobi</h3>
-                  <p>Letras em relevo sobre painel azul canelado.</p>
+                  <h3>MixMobi / Arapiraca - AL</h3>
+                  <p>Fachada em Telhas Galvanizada com Pintura Eletrostática, Letras em Caixa de ACM.</p>
                 </div>
                 <span>Ver foto<svg class="icon" aria-hidden="true">
                     <use href="#i-plus" />
@@ -1278,6 +1286,106 @@
               </div>
             </button>
           </article>
+          <article class="project-card project-card--photo" data-category="impressao" id="impressao-angela-bar">
+            <button class="project-open" data-project="angela-bar" aria-label="Ampliar foto da fachada do Angela Bar" aria-haspopup="dialog">
+              <div class="project-image">
+                <img src="img/impressao-angela-bar.webp" srcset="img/preview/impressao-angela-bar.webp"
+                  alt="Lona vermelha com a marca Itaipava e o nome Angela Bar em branco sobre o telhado de barro."
+                  width="1448" height="1086" loading="lazy" decoding="async">
+                <span class="project-category project-category--bottom">Impressão digital</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Angela Bar</h3>
+                  <p>Lona com estrutura acima do telhado e faixa da Itaipava sob o beiral.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="impressao" id="impressao-valdeci-bebidas">
+            <button class="project-open" data-project="valdeci-bebidas" aria-label="Ampliar foto da fachada da Valdeci Bebidas" aria-haspopup="dialog">
+              <div class="project-image">
+                <img src="img/impressao-valdeci-bebidas.webp" srcset="img/preview/impressao-valdeci-bebidas.webp"
+                  alt="Lona vermelha da Itaipava com o nome Valdeci Bebidas sobre a fachada verde da loja."
+                  width="1448" height="1086" loading="lazy" decoding="async">
+                <span class="project-category project-category--bottom">Impressão digital</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Valdeci Bebidas</h3>
+                  <p>Lona com estrutura fixada à fachada por suportes metálicos.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="impressao" id="impressao-restaurante-alex-pezinho">
+            <button class="project-open" data-project="restaurante-alex-pezinho" aria-label="Ampliar foto da fachada do Restaurante Alex Pezinho" aria-haspopup="dialog">
+              <div class="project-image project-image--wide">
+                <img src="img/impressao-restaurante-alex-pezinho.webp" srcset="img/preview/impressao-restaurante-alex-pezinho.webp"
+                  alt="Nome do Restaurante Alex Pezinho entre duas marcas da Itaipava em uma lona vermelha."
+                  width="1536" height="1024" loading="lazy" decoding="async">
+                <span class="project-category project-category--bottom">Impressão digital</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Restaurante Alex Pezinho</h3>
+                  <p>Lona com estrutura em toda a largura da fachada, acima do toldo.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
+          <article class="project-card project-card--photo" data-category="impressao" id="impressao-mercadinho-zero-hora">
+            <button class="project-open" data-project="mercadinho-zero-hora" aria-label="Ampliar foto da fachada do Mercadinho Zero Hora" aria-haspopup="dialog">
+              <div class="project-image project-image--wide">
+                <img src="img/impressao-mercadinho-zero-hora.webp" srcset="img/preview/impressao-mercadinho-zero-hora.webp"
+                  alt="Placa amarela do Mercadinho Zero Hora com letras vermelhas, relógio e foto de uma cliente com carrinho de compras."
+                  width="1672" height="941" loading="lazy" decoding="async">
+                <span class="project-category project-category--bottom">Impressão digital</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>Mercadinho Zero Hora</h3>
+                  <p>Painel iluminado com o nome, o slogan e o WhatsApp do mercadinho.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
           <article class="project-card project-card--photo" data-category="impressao" id="impressao-doce-gourmet">
             <button class="project-open" data-project="doce-gourmet" aria-label="Ampliar foto da fachada e do adesivo de parede da Doce Gourmet" aria-haspopup="dialog">
               <div class="project-image project-image--square">
@@ -1520,31 +1628,6 @@
                 <div>
                   <h3>JP Bebidas &amp; Variedades</h3>
                   <p>Bandeira promocional com base de apoio para exposição na calçada.</p>
-                </div>
-                <span>Ver foto<svg class="icon" aria-hidden="true">
-                    <use href="#i-plus" />
-                  </svg>
-                </span>
-              </div>
-            </button>
-          </article>
-          <article class="project-card project-card--photo" data-category="impressao" id="impressao-mercadinho-zero-hora">
-            <button class="project-open" data-project="mercadinho-zero-hora" aria-label="Ampliar foto da fachada do Mercadinho Zero Hora" aria-haspopup="dialog">
-              <div class="project-image project-image--wide">
-                <img src="img/impressao-mercadinho-zero-hora.webp" srcset="img/preview/impressao-mercadinho-zero-hora.webp"
-                  alt="Placa amarela do Mercadinho Zero Hora com letras vermelhas, relógio e foto de uma cliente com carrinho de compras."
-                  width="1672" height="941" loading="lazy" decoding="async">
-                <span class="project-category project-category--bottom">Impressão digital</span>
-                <span class="project-expand">
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-expand" />
-                  </svg>
-                </span>
-              </div>
-              <div class="project-caption">
-                <div>
-                  <h3>Mercadinho Zero Hora</h3>
-                  <p>Painel iluminado com o nome, o slogan e o WhatsApp do mercadinho.</p>
                 </div>
                 <span>Ver foto<svg class="icon" aria-hidden="true">
                     <use href="#i-plus" />

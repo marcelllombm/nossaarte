@@ -7,17 +7,18 @@
   const fallback = container.querySelector('.logo-fallback');
   const controls = container.querySelector('.scene-controls');
   const layersButton = document.getElementById('layers-toggle');
+  const playback = controls.querySelector('.scene-playback');
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const touchLayout = window.matchMedia('(hover: none), (pointer: coarse), (max-width: 650px)');
-  const AUTO_INTERVAL_SECONDS = 3.5;
-  const DESKTOP_DURATION = .55;
-  const MOBILE_DURATION = 1.7;
-  let renderer, gl, model, lights, layerTimeline, motionMedia;
+  const INTERACTION_DURATION = .55;
+  const AUTO_DURATION = 2.6;
+  const AUTO_HOLD = .65;
+  const MANUAL_HOLD = 3;
+  let renderer, gl, model, lights, layerTimeline;
   let resourcesReleased = false;
   function releaseResources() {
     if (resourcesReleased) return;
     resourcesReleased = true;
-    motionMedia?.revert();
     layerTimeline?.kill();
     model?.dispose();
     lights?.key.shadow.dispose();
@@ -60,14 +61,14 @@
 
     const gsap = window.gsap;
     let disposed = false, visible = true, frame = 0, previous = 0, elapsed = 0;
-    let contextLost = false, autoElapsed = 0;
+    let contextLost = false, holdElapsed = 0;
     let tickerAttached = false;
-    let hovered = false, manual = null;
-    // Start with the layers already exposed, as the hero's default presentation.
-    // GSAP records the assembled origin, then seeks to the exposed initial presentation.
-    const motion = { amount: gsap ? 0 : 1 };
-    const layerMotion = model.parts.map(() => ({ amount: gsap ? 0 : 1 }));
-    let target = 1, playhead = 1;
+    let hovered = false, touching = false, manual = false;
+    let paused = preference.matches;
+    // On phones, open from the assembled logo as soon as it comes into view.
+    let target = 1, playhead = touchLayout.matches && !paused ? 0 : 1;
+    const motion = { amount: gsap ? 0 : playhead };
+    const layerMotion = model.parts.map(() => ({ amount: gsap ? 0 : playhead }));
     let bounds = container.getBoundingClientRect();
     const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
     const removers = [];
@@ -77,7 +78,7 @@
     };
 
     if (gsap) {
-      const duration = DESKTOP_DURATION;
+      const duration = INTERACTION_DURATION;
       const stagger = .03;
       // One reusable timeline reverses from its current playhead on rapid enter/leave.
       // Animate plain state objects; Three.js owns all mesh transforms and rendering.
@@ -90,27 +91,19 @@
           stagger
         }, 0)
         .addLabel('exploded', duration)
-        .progress(1).pause();
+        .progress(playhead).pause();
     }
 
     function canRender() {
       return !disposed && !contextLost && visible && !document.hidden;
     }
     function syncTransition() {
-      if (preference.matches) {
-        playhead = target;
-        layerTimeline?.pause().progress(target);
-        motion.amount = target;
-        layerMotion.forEach(layer => { layer.amount = target; });
-      } else if (!canRender() || touchLayout.matches) layerTimeline?.pause();
+      if (paused || !canRender() || touchLayout.matches) layerTimeline?.pause();
       else if (target) layerTimeline?.play();
       else layerTimeline?.reverse();
     }
-    function advanceLayers(delta) {
-      // A delayed frame on a phone should not skip a large part of the movement.
-      if (playhead === target) return;
-      const step = touchLayout.matches ? Math.min(delta, 1 / 30) / MOBILE_DURATION : delta / DESKTOP_DURATION;
-      playhead = target ? Math.min(1, playhead + step) : Math.max(0, playhead - step);
+    function seek(progress) {
+      playhead = progress;
       if (layerTimeline) {
         layerTimeline.progress(playhead);
       } else {
@@ -118,10 +111,24 @@
         layerMotion.forEach(layer => { layer.amount = motion.amount; });
       }
     }
+    function advanceLayers(delta) {
+      const automatic = touchLayout.matches && !manual;
+      if (playhead === target) {
+        if (!touchLayout.matches || touching) return;
+        holdElapsed += delta;
+        if (holdElapsed < (automatic ? AUTO_HOLD : MANUAL_HOLD)) return;
+        manual = false;
+        setExpanded(!target);
+        return;
+      }
+      const step = delta / (automatic ? AUTO_DURATION : INTERACTION_DURATION);
+      seek(target ? Math.min(1, playhead + step) : Math.max(0, playhead - step));
+    }
     function gsapTick(time) { tick(time * 1000); }
     function requestFrame() {
       if (!canRender()) return;
-      if (gsap) {
+      // The phone drives the paused timeline and renders it in the same native frame.
+      if (gsap && !touchLayout.matches) {
         // Subscribe after GSAP's update so the canvas uses this tick's interpolated values.
         if (!tickerAttached) {
           tickerAttached = true;
@@ -138,8 +145,13 @@
       previous = 0;
     }
     function pose(delta) {
-      const still = preference.matches;
+      const still = paused;
       const amount = motion.amount;
+      // Follow a gentle arc in place of the desktop cursor until a finger takes over.
+      if (touchLayout.matches && !touching) {
+        pointer.targetX = Math.sin(elapsed * 1.25) * .9;
+        pointer.targetY = Math.sin(elapsed * 1.6) * .75;
+      }
       const follow = still ? 1 : 1 - Math.exp(-9 * delta);
       pointer.x += ((still ? 0 : pointer.targetX) - pointer.x) * follow;
       pointer.y += ((still ? 0 : pointer.targetY) - pointer.y) * follow;
@@ -157,25 +169,18 @@
       if (!canRender()) { suspend(); return; }
       const delta = previous ? Math.min((time - previous) / 1000, .05) : 1 / 60;
       previous = time;
-      // Respect the current motion preference even before its change event arrives.
-      if (preference.matches) syncTransition();
-      else {
+      if (!paused) {
         elapsed += delta;
-        // Touch has no hover. Use the visible scene's clock, including after a swipe or tab switch.
-        if (touchLayout.matches && !hovered) {
-          autoElapsed += delta;
-          if (autoElapsed >= AUTO_INTERVAL_SECONDS) setExpanded(!target);
-        }
         if (touchLayout.matches || !gsap) advanceLayers(delta);
+        pose(delta);
       }
-      pose(delta);
       renderer.render(scene, camera);
-      if (!preference.matches) requestFrame();
+      if (!paused) requestFrame();
       else suspend();
     }
     function sync() { suspend(); syncTransition(); requestFrame(); }
     function setExpanded(expanded) {
-      autoElapsed = 0;
+      holdElapsed = 0;
       const next = expanded ? 1 : 0;
       if (next === target) return;
       target = next;
@@ -183,28 +188,37 @@
       layersButton.querySelector('span').textContent = expanded ? 'Remontar logo' : 'Explorar camadas';
       container.dataset.logoExpanded = String(expanded);
       syncTransition();
+      if (paused) { seek(target); pose(0); }
       requestFrame();
     }
     function reset() {
       hovered = false;
-      manual = null;
+      manual = false;
       pointer.targetX = pointer.targetY = 0;
       setExpanded(false);
     }
     function enter(event) {
-      if (event.pointerType === 'touch') return;
+      if (touchLayout.matches || event.pointerType === 'touch') return;
       bounds = container.getBoundingClientRect();
       hovered = true;
-      if (manual === null) setExpanded(true);
+      if (!manual) setExpanded(true);
     }
     function move(event) {
-      if (event.pointerType === 'touch' || preference.matches || !bounds.width || !bounds.height) return;
+      if (paused || (touchLayout.matches && !touching) || !bounds.width || !bounds.height) return;
       pointer.targetX = THREE.MathUtils.clamp((event.clientX - bounds.left) / bounds.width * 2 - 1, -1, 1);
       pointer.targetY = THREE.MathUtils.clamp(1 - (event.clientY - bounds.top) / bounds.height * 2, -1, 1);
       requestFrame();
     }
-    function leave(event) { if (event.pointerType !== 'touch') reset(); }
-    function toggleLayers() { manual = !target; setExpanded(manual); }
+    function leave() {
+      touching = false;
+      if (hovered) reset();
+    }
+    function toggleLayers() { manual = true; setExpanded(!target); }
+    function updatePlayback() {
+      playback.hidden = !touchLayout.matches;
+      playback.classList.toggle('is-paused', paused);
+      playback.setAttribute('aria-label', paused ? 'Animar logo' : 'Pausar animação do logo');
+    }
     function resize() {
       bounds = container.getBoundingClientRect();
       const { width, height } = bounds;
@@ -229,13 +243,41 @@
     listen(container, 'pointermove', move, { passive: true });
     listen(container, 'pointerleave', leave, { passive: true });
     listen(container, 'pointercancel', leave, { passive: true });
+    listen(canvas, 'pointerdown', event => {
+      if (!touchLayout.matches || paused || !event.isPrimary) return;
+      touching = true;
+      bounds = container.getBoundingClientRect();
+      move(event);
+    }, { passive: true });
+    listen(canvas, 'pointerup', () => { touching = false; }, { passive: true });
     listen(layersButton, 'click', toggleLayers);
+    listen(playback, 'click', () => {
+      paused = !paused;
+      if (!paused && playhead === target) {
+        manual = false;
+        setExpanded(!target);
+      }
+      updatePlayback();
+      sync();
+    });
     listen(container, 'keydown', event => { if (event.key === 'Escape') reset(); });
-    listen(container, 'focusout', event => { if (!container.contains(event.relatedTarget) && !hovered) reset(); });
-    if (!gsap) listen(preference, 'change', () => { pointer.targetX = pointer.targetY = 0; sync(); });
+    listen(container, 'focusout', event => {
+      if (!touchLayout.matches && !container.contains(event.relatedTarget) && !hovered) reset();
+    });
+    listen(preference, 'change', () => {
+      paused = preference.matches;
+      pointer.targetX = pointer.targetY = 0;
+      if (paused) { seek(target); pose(0); }
+      updatePlayback();
+      sync();
+    });
     listen(document, 'visibilitychange', sync);
     listen(touchLayout, 'change', () => {
-      autoElapsed = 0;
+      holdElapsed = 0;
+      hovered = touching = false;
+      manual = false;
+      paused = preference.matches;
+      updatePlayback();
       if (layerTimeline) playhead = layerTimeline.progress();
       resize();
       sync();
@@ -244,19 +286,27 @@
     listen(window, 'scroll', () => {
       if (hovered) bounds = container.getBoundingClientRect();
     }, { passive: true });
-    listen(window, 'blur', () => { if (!touchLayout.matches || hovered) reset(); });
+    listen(window, 'blur', leave);
 
     // Picking shares the named parts used by the explosion hierarchy.
     const raycaster = new THREE.Raycaster();
-    listen(canvas, 'click', event => {
+    function hitsLogo(point) {
       const rect = canvas.getBoundingClientRect();
-      raycaster.setFromCamera(new THREE.Vector2((event.clientX - rect.left) / rect.width * 2 - 1, 1 - (event.clientY - rect.top) / rect.height * 2), camera);
-      if (raycaster.intersectObjects(model.parts, true).length) toggleLayers();
-    });
+      raycaster.setFromCamera(new THREE.Vector2(
+        (point.clientX - rect.left) / rect.width * 2 - 1,
+        1 - (point.clientY - rect.top) / rect.height * 2
+      ), camera);
+      return raycaster.intersectObjects(model.parts, true).length > 0;
+    }
+    // A swipe on the background still changes photos. A drag on the logo only tilts it.
+    listen(canvas, 'touchstart', event => {
+      if (!paused && event.touches.length === 1 && hitsLogo(event.touches[0])) event.stopPropagation();
+    }, { passive: true });
+    listen(canvas, 'click', event => { if (hitsLogo(event)) toggleLayers(); });
     const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(resize) : null;
     resizeObserver?.observe(container);
     const intersectionObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-      visible = entries[0].isIntersecting;
+      visible = entries[entries.length - 1].isIntersecting;
       sync();
     }, { threshold: .01 }) : null;
     intersectionObserver?.observe(container);
@@ -290,18 +340,6 @@
     });
     listen(window, 'pageshow', sync);
 
-    if (gsap) {
-      motionMedia = gsap.matchMedia();
-      motionMedia.add({
-        reduceMotion: '(prefers-reduced-motion: reduce)',
-        allowMotion: '(prefers-reduced-motion: no-preference)'
-      }, () => {
-        pointer.targetX = pointer.targetY = 0;
-        sync();
-        return () => layerTimeline.pause();
-      });
-    }
-
     function revealLogo() {
       renderer.render(scene, camera);
       container.classList.add('is-loaded');
@@ -311,6 +349,7 @@
       fallback.setAttribute('aria-hidden', 'true');
       controls.hidden = false;
     }
+    updatePlayback();
     resize();
     pose(0);
     revealLogo();

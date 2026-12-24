@@ -511,8 +511,8 @@ textarea:focus-visible {
   height: 20px;
 }
 
-:is(.hero-playback, .partners-toggle):not(.is-paused) .play,
-:is(.hero-playback, .partners-toggle).is-paused .pause {
+:is(.hero-playback, .scene-playback, .partners-toggle):not(.is-paused) .play,
+:is(.hero-playback, .scene-playback, .partners-toggle).is-paused .pause {
   display: none;
 }
 
@@ -688,6 +688,7 @@ textarea:focus-visible {
 }
 
 .hero-proof>div:first-child {
+  flex-shrink: 0;
   line-height: 1.3;
   padding-right: 25px;
   border-right: 1px solid var(--hero-border);
@@ -709,7 +710,8 @@ textarea:focus-visible {
 
 .hero-proof>div:last-child {
   display: flex;
-  flex-shrink: 0;
+  max-width: 220px;
+  text-wrap: balance;
   align-items: center;
   gap: 10px;
   font-size: 12px;
@@ -804,7 +806,7 @@ textarea:focus-visible {
   max-width: 100%;
 }
 
-.layers-toggle {
+.scene-controls button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -820,13 +822,22 @@ textarea:focus-visible {
   transition: border-color .2s, background-color .2s;
 }
 
-.layers-toggle:hover,
+.scene-controls .scene-playback {
+  width: 44px;
+  padding: 0;
+}
+
+.scene-playback:not([hidden]) + .layers-toggle {
+  min-width: 166px;
+}
+
+.scene-controls button:hover,
 .layers-toggle[aria-pressed="true"] {
   border-color: #ffb27799;
   background: #34243a;
 }
 
-.layers-toggle .icon {
+.scene-controls .icon {
   width: 17px;
   height: 17px;
 }
@@ -991,6 +1002,10 @@ textarea:focus-visible {
 }
 
 /* Services: consistent hierarchy, generous spacing, useful material labels. */
+.services .section-heading>p {
+  flex-shrink: 0;
+}
+
 .services-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1248,6 +1263,11 @@ textarea:focus-visible {
   grid-template-columns: 1fr 1fr;
   gap: 34px 26px;
   min-height: 200px;
+}
+
+/* Mantém os pares de sinalização alinhados após a quantidade ímpar de adesivações. */
+[data-category="adesivacao"] + [data-category="sinalizacao"] {
+  grid-column-start: 1;
 }
 
 .project-open {
@@ -3144,6 +3164,23 @@ img[src$="/sinalizacao-formatura-abc.webp"] {
 
   .hero-controls {
     margin-top: 20px;
+  }
+}
+
+@media(max-width:1000px) {
+  .hero-proof {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .hero-proof>div:first-child {
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .hero-proof>div:last-child {
+    max-width: 100%;
   }
 }
 

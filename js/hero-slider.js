@@ -134,8 +134,9 @@
 
   let start;
   hero.addEventListener('touchstart', event => {
-    start = event.touches.length === 1 && !event.target.closest('a, .layers-toggle') ? event.touches[0] : null;
+    start = event.touches.length === 1 && !event.target.closest('a, .scene-controls') ? event.touches[0] : null;
   }, { passive: true });
+  hero.addEventListener('touchcancel', () => { start = null; }, { passive: true });
   hero.addEventListener('touchend', event => {
     if (!start) return;
     const dx = event.changedTouches[0].clientX - start.clientX;
