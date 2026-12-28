@@ -64,7 +64,10 @@
     let contextLost = false, holdElapsed = 0;
     let tickerAttached = false;
     let hovered = false, touching = false, manual = false;
-    let paused = preference.matches;
+    // Autoplay on touch layouts, keeping a manual pause until the next visit.
+    let mobilePaused = false;
+    const shouldPause = () => touchLayout.matches ? mobilePaused : preference.matches;
+    let paused = shouldPause();
     // On phones, open from the assembled logo as soon as it comes into view.
     let target = 1, playhead = touchLayout.matches && !paused ? 0 : 1;
     const motion = { amount: gsap ? 0 : playhead };
@@ -145,10 +148,11 @@
       previous = 0;
     }
     function pose(delta) {
-      const still = paused;
+      // Keep the layer cycle but omit the automatic sway with reduced motion.
+      const still = paused || preference.matches;
       const amount = motion.amount;
       // Follow a gentle arc in place of the desktop cursor until a finger takes over.
-      if (touchLayout.matches && !touching) {
+      if (!still && touchLayout.matches && !touching) {
         pointer.targetX = Math.sin(elapsed * 1.25) * .9;
         pointer.targetY = Math.sin(elapsed * 1.6) * .75;
       }
@@ -252,7 +256,8 @@
     listen(canvas, 'pointerup', () => { touching = false; }, { passive: true });
     listen(layersButton, 'click', toggleLayers);
     listen(playback, 'click', () => {
-      paused = !paused;
+      mobilePaused = !mobilePaused;
+      paused = shouldPause();
       if (!paused && playhead === target) {
         manual = false;
         setExpanded(!target);
@@ -265,7 +270,7 @@
       if (!touchLayout.matches && !container.contains(event.relatedTarget) && !hovered) reset();
     });
     listen(preference, 'change', () => {
-      paused = preference.matches;
+      paused = shouldPause();
       pointer.targetX = pointer.targetY = 0;
       if (paused) { seek(target); pose(0); }
       updatePlayback();
@@ -276,7 +281,7 @@
       holdElapsed = 0;
       hovered = touching = false;
       manual = false;
-      paused = preference.matches;
+      paused = shouldPause();
       updatePlayback();
       if (layerTimeline) playhead = layerTimeline.progress();
       resize();

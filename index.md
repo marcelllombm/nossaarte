@@ -29,11 +29,11 @@ Tainá Impressos, Atual Card, MaisLog.com, Revestir Pisos e Revestimentos, Itaip
 - [Brahma](https://www.nossaarte.com.br/#fachada-brahma) — letras-caixa brancas sobre painel vermelho.
 - [Oral Unic](https://www.nossaarte.com.br/#fachada-oral-unic) — letreiro em relevo e moldura na entrada da clínica.
 - [Solar Vision](https://www.nossaarte.com.br/#fachada-solar-vision) — letreiro 3D e adesivação da porta de vidro.
-- [Suprema Pizzaria](https://www.nossaarte.com.br/#fachada-suprema-pizzaria) — letras cursivas em relevo sobre painel canelado.
+- [Suprema Pizzaria / Arapiraca - AL](https://www.nossaarte.com.br/#fachada-suprema-pizzaria) — fachada em Telhas Galvanizada com Pintura Eletrostática, Letras em Caixa de ACM.
 - [Juara Restaurante](https://www.nossaarte.com.br/#fachada-juara-restaurante) — letreiro recortado sobre painel ripado.
 - [Conexão Estudos](https://www.nossaarte.com.br/#fachada-conexao-estudos) — logotipo e letras em relevo sobre painel amarelo.
 - [Drogaria Real](https://www.nossaarte.com.br/#fachada-drogaria-real) — letreiro em relevo com faixa amarela e símbolo de coração.
-- [Revestir](https://www.nossaarte.com.br/#fachada-revestir) — painel canelado e placa de identificação na entrada.
+- [Revestir / Arapiraca - AL](https://www.nossaarte.com.br/#fachada-revestir) — fachada em Telhas Galvanizada com Pintura Eletrostática, Letras em Caixa de ACM.
 - [Arco-Íris Center](https://www.nossaarte.com.br/#fachada-arco-iris-center) — letras em relevo e moldura amarela sobre painel azul.
 - [Sabor Alagoano](https://www.nossaarte.com.br/#fachada-sabor-alagoano) — letreiro luminoso e iluminação vertical na fachada.
 - [LGE Cestas Básicas](https://www.nossaarte.com.br/#fachada-lge-cestas-basicas) — letras brancas em relevo aplicadas diretamente no muro.
