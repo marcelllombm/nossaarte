@@ -217,7 +217,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261223-14">
+  <link rel="stylesheet" href="css/styles.css?v=20261223-15">
   <script defer src="js/hero-slider.js?v=20261223-4"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js">
   </script>
@@ -711,16 +711,41 @@
           <p>Veja fachadas, letreiros, totens, placas de sinalização, veículos adesivados e materiais de divulgação.</p>
         </div>
         <div class="portfolio-filters" role="group" aria-label="Filtrar projetos por categoria">
-          <button class="filter-button active" data-filter="todos" aria-pressed="true">Todos <span>63</span>
+          <button class="filter-button active" data-filter="todos" aria-pressed="true">Todos <span>64</span>
           </button>
           <button class="filter-button" data-filter="fachadas" aria-pressed="false">Fachadas</button>
           <button class="filter-button" data-filter="impressao" aria-pressed="false">Impressão digital</button>
           <button class="filter-button" data-filter="adesivacao" aria-pressed="false">Adesivação</button>
           <button class="filter-button" data-filter="sinalizacao" aria-pressed="false">Sinalização</button>
         </div>
-        <p id="filter-status" class="sr-only" aria-live="polite">63 projetos disponíveis.</p>
+        <p id="filter-status" class="sr-only" aria-live="polite">64 projetos disponíveis.</p>
         <!-- Os cartões reutilizam as fotos do slide quando disponíveis. O modal abre o original de src. -->
         <div class="portfolio-grid" id="portfolio-grid">
+          <article class="project-card project-card--photo" data-category="fachadas" id="fachada-venpet">
+            <button class="project-open" data-project="venpet" aria-label="Ampliar foto do letreiro 3D da VenPet" aria-haspopup="dialog">
+              <div class="project-image">
+                <img src="img/fachada-venpet.webp" srcset="img/preview/fachada-venpet.webp"
+                  alt="Fachada verde-oliva da VenPet com letras em relevo, um cão e um gato à esquerda e uma pata acima do nome."
+                  width="1448" height="1086" loading="lazy" decoding="async">
+                <span class="project-category project-category--bottom">Fachadas</span>
+                <span class="project-expand">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-expand" />
+                  </svg>
+                </span>
+              </div>
+              <div class="project-caption">
+                <div>
+                  <h3>VenPet</h3>
+                  <p>Letreiro 3D em PVC expandido com pintura automotiva.</p>
+                </div>
+                <span>Ver foto<svg class="icon" aria-hidden="true">
+                    <use href="#i-plus" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </article>
           <article class="project-card project-card--photo" data-category="fachadas" id="fachada-sao-matheus">
             <button class="project-open" data-project="sao-matheus" aria-label="Ampliar foto da fachada do Supermercado São Matheus em Teotônio Vilela - AL" aria-haspopup="dialog">
               <div class="project-image">

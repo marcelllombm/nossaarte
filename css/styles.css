@@ -1265,7 +1265,8 @@ textarea:focus-visible {
   min-height: 200px;
 }
 
-/* Mantém os pares de sinalização alinhados após a quantidade ímpar de adesivações. */
+/* Começa uma linha após as categorias com número ímpar de projetos. */
+[data-category="fachadas"] + [data-category="impressao"],
 [data-category="adesivacao"] + [data-category="sinalizacao"] {
   grid-column-start: 1;
 }
